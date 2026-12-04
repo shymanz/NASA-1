@@ -8,6 +8,8 @@ Pulls three public catalogs and writes tidy CSVs:
   - ESA Gaia archive (distances to the nearest black holes, for the fabric map)
   - NASA JPL Horizons (Sun, Moon and planet masses and positions, for the
     gravity map: each body's pull on Earth and the Sun, and orbits)
+  - A light map combining all of the above by light-travel time (merger
+    redshifts converted with Planck 2018 cosmology)
   - arXiv papers about wormholes (none has ever been detected; this maps the
     research record: papers per year and proposed detection methods)
 
@@ -401,6 +403,84 @@ def fetch_gravity(out, day):
 
 
 # ----------------------------------------------------------------------------
+# Light map: everything above, by light-travel time
+# ----------------------------------------------------------------------------
+
+# Planck 2018 cosmology (flat), used to turn merger redshifts into light-travel time.
+H0_KMS_MPC = 67.66
+OMEGA_M = 0.30966
+C_KMS = 299792.458
+MERGER_TYPES = {"BBH": "Two black holes", "BNS": "Two neutron stars", "NSBH": "Neutron star and black hole"}
+
+
+def _simpson(f, z, n=400):
+    h = z / n
+    return h / 3 * sum((1 if i in (0, n) else 4 if i % 2 else 2) * f(i * h) for i in range(n + 1))
+
+
+def _e(z):
+    return math.sqrt(OMEGA_M * (1 + z) ** 3 + 1 - OMEGA_M)
+
+
+def lookback_years(z):
+    """How long light from redshift z has traveled, in years."""
+    hubble_time_yr = 977.792 / H0_KMS_MPC * 1e9
+    return hubble_time_yr * _simpson(lambda x: 1 / ((1 + x) * _e(x)), z)
+
+
+def redshift_from_distance(d_mpc):
+    """Redshift for a luminosity distance in Mpc (bisection)."""
+    lo, hi = 0.0, 5.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if (1 + mid) * C_KMS / H0_KMS_MPC * _simpson(lambda x: 1 / _e(x), mid) < d_mpc:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def fetch_light_map(out):
+    """One row per documented object with its light-travel distance in light-years."""
+    print("Light map (stars with planets, black holes, mergers, the solar system)...")
+    rows = []
+    with open(f"{out}/gravity.csv") as f:
+        for r in csv.DictReader(f):
+            if r["group"] == "Solar system" and r["body"] != "Earth":
+                rows.append([r["body"], "Solar system", f"{float(r['distance_ly']):.4g}", "", "", ""])
+            elif r["body"].startswith("Sgr A*"):
+                sgr = [r["body"], "Black hole", round(float(r["distance_ly"])), 0, 0, f"{float(r['mass_suns']):g} Suns"]
+
+    hosts = exo_query("select hostname, max(sy_dist) as d, max(glon) as l, max(glat) as b, max(sy_pnum) as n "
+                      "from pscomppars where sy_dist is not null group by hostname")
+    for h in hosts:
+        n = int(h["n"])
+        rows.append([h["hostname"], "Star with planets", f"{float(h['d']) * LY_PER_PC:.5g}", f"{float(h['l']):.2f}",
+                     f"{float(h['b']):.2f}", f"{n} planet{'s' if n > 1 else ''}"])
+
+    with open(f"{out}/bh_map.csv") as f:
+        for r in csv.DictReader(f):
+            rows.append([r["name"], "Black hole", r["distance_ly"], r["gal_l"], r["gal_b"], f"{float(r['mass']):g} Suns"])
+    rows.append(sgr)
+
+    with open(f"{out}/gw_mergers.csv") as f:
+        for r in csv.DictReader(f):
+            z = num(r["redshift"])
+            if not z:
+                d = num(r["distance_mpc"])
+                if not d:
+                    continue
+                z = redshift_from_distance(d)
+            fm = num(r["final_mass"])
+            detail = MERGER_TYPES.get(r["type"], r["type"]) + (f" · {fm:g} Suns after merging" if fm else "")
+            rows.append([r["event"], "Gravitational-wave merger", f"{lookback_years(z):.4g}", "", "", detail])
+
+    write_csv(f"{out}/light_map.csv", ["name", "kind", "light_years", "gal_l", "gal_b", "detail"], rows)
+    farthest = max((r for r in rows if r[1] == "Gravitational-wave merger"), key=lambda r: float(r[2]))
+    return {"light_map_objects": len(rows), "farthest_merger": farthest[0], "farthest_merger_years": float(farthest[2])}
+
+
+# ----------------------------------------------------------------------------
 # Wormholes (research record from arXiv)
 # ----------------------------------------------------------------------------
 
@@ -507,6 +587,7 @@ def main():
     summary["xray_bh"] = len(xray_rows)
     summary.update(fetch_bh_map(args.out, xray_rows))
     summary.update(fetch_gravity(args.out, now.strftime("%Y-%m-%d")))
+    summary.update(fetch_light_map(args.out))
     if not args.skip_wormholes:
         summary.update(fetch_wormholes(args.out))
 
@@ -520,6 +601,8 @@ def main():
     print(f"X-ray binary black holes: {summary['xray_bh']:,}")
     print(f"Nearest black hole:       {summary['nearest_bh']}, {summary['nearest_bh_ly']:,} light-years")
     print(f"Strongest black-hole pull: {summary['strongest_bh_pull']}, {summary['strongest_bh_vs_sun']:.1e} of the Sun's")
+    print(f"Light map:                {summary['light_map_objects']:,} objects, farthest {summary['farthest_merger']} "
+          f"({summary['farthest_merger_years'] / 1e9:.1f} billion light-years)")
     if "wormhole_papers" in summary:
         print(f"Wormhole papers on arXiv: {summary['wormhole_papers']:,} (confirmed wormholes: 0)")
     print(f"\nCSVs saved in {os.path.abspath(args.out)}")
