@@ -1,3 +1,7 @@
+# NASA space census
+
+**Live dashboard:** [Planets, Stars & Black Holes](https://claude.ai/artifact/4RQ8We1skovDB19a98vYqR) — exoplanets and their stars, black holes and their gravity on Earth, a light map of everything documented, black-hole collisions out to the edge of the observable universe, and the wormhole research record. Run `NASA/space_census.py` to rebuild its data yourself.
+
 Download your own public API to use this https://api.nasa.gov/
 Make sure running in visual studio code .py you use the alt envrionment (venv)
 
