@@ -1,0 +1,78 @@
+name: Build the Space Census app
+
+# Builds a double-click app for macOS, Windows and Linux. Pushing a version tag
+# (for example v1.0.0) also publishes the builds as a GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            asset: SpaceCensus-macOS-AppleSilicon.zip
+          - os: windows-latest
+            asset: SpaceCensus-Windows.zip
+          - os: ubuntu-latest
+            asset: SpaceCensus-Linux.tar.gz
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt pyinstaller
+      - name: Build
+        run: pyinstaller --noconfirm --onefile --name SpaceCensus --paths NASA --collect-all astropy --collect-all erfa NASA/space_census_app.py
+      - name: Package
+        shell: bash
+        run: |
+          cd dist
+          case "$RUNNER_OS" in
+            Windows) 7z a "${{ matrix.asset }}" SpaceCensus.exe ;;
+            macOS)   zip "${{ matrix.asset }}" SpaceCensus ;;
+            Linux)   tar -czf "${{ matrix.asset }}" SpaceCensus ;;
+          esac
+      - name: Smoke test
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then APP=./dist/SpaceCensus.exe; else APP=./dist/SpaceCensus; fi
+          "$APP" --no-browser --port 8799 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8799/ > /dev/null && echo "app is up" && exit 0; sleep 1; done
+          echo "app did not start"; exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/${{ matrix.asset }}
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: assets/*
+          body: |
+            **Space Census app**: opens the live Planets, Stars & Black Holes dashboard in your browser, plus a local page that downloads fresh NASA data as CSV files. No API key needed.
+
+            1. Download the file for your computer below and unzip it.
+            2. Double-click **SpaceCensus** (on Windows, **SpaceCensus.exe**). A small window stays open while it runs; close it to quit.
+
+            The app isn't signed by Apple or Microsoft, so the first launch shows a warning:
+            - **macOS:** right-click the app, choose **Open**, then **Open** again. If macOS still blocks it, go to System Settings → Privacy & Security and click **Open Anyway**.
+            - **Windows:** click **More info**, then **Run anyway**.
+
+            The macOS build is for Apple Silicon (M1 and later).

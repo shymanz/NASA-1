@@ -29,3 +29,16 @@ Some scripts call api.nasa.gov. Keep your key private:
 ## License and citation
 
 The code is released under the [MIT License](LICENSE): anyone may use, change and share it, keeping the copyright notice. To cite it, use GitHub's "Cite this repository" button, which reads [CITATION.cff](CITATION.cff).
+
+## Space Census app
+
+A double-click app that opens the dashboard in your browser, plus a local page that downloads fresh data as CSV files into a `Space Census Data` folder in your home folder. No API key or Python needed.
+
+Download it for macOS (Apple Silicon), Windows or Linux from the [latest release](https://github.com/shymanz/NASA-1/releases/latest). The app isn't signed by Apple or Microsoft, so the first launch shows a warning; the release notes say how to open it.
+
+To run it from the code instead:
+
+```bash
+pip install -r requirements.txt
+python NASA/space_census_app.py
+```
