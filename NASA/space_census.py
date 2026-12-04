@@ -10,6 +10,9 @@ Pulls three public catalogs and writes tidy CSVs:
     gravity map: each body's pull on Earth and the Sun, and orbits)
   - A light map combining all of the above by light-travel time (merger
     redshifts converted with Planck 2018 cosmology)
+  - Black-hole collision math (energy released, chirp mass, merger pitch,
+    horizon size), what a black hole does to what it meets, and the edge of
+    the observable universe
   - arXiv papers about wormholes (none has ever been detected; this maps the
     research record: papers per year and proposed detection methods)
 
@@ -481,6 +484,86 @@ def fetch_light_map(out):
 
 
 # ----------------------------------------------------------------------------
+# Black-hole collisions and the edge of the observable universe
+# ----------------------------------------------------------------------------
+
+OMEGA_R = 9.14e-5               # radiation (photons and neutrinos), Planck 2018
+CMB_REDSHIFT = 1089.8
+G_SI = 6.6743e-11
+C_SI = 299792458.0
+M_SUN_KG = 1.98847e30
+GLY_PER_MPC = 3.26156e-3
+HORIZON_KM_PER_SUN = 2.953
+# Black holes and objects for the "what a black hole does to what it meets" table:
+# (name, mass in Suns) and (name, mass in Suns, radius in km).
+ENCOUNTER_BLACK_HOLES = [("Gaia BH1", 9.62), ("Gaia BH3", 33), ("GW231123 remnant", 222), ("Sgr A*", 4.3e6)]
+ENCOUNTER_OBJECTS = [("Earth", 3.0035e-6, 6371), ("The Sun", 1, 695700), ("A neutron star", 1.4, 12)]
+
+
+def _e_rad(z):
+    return math.sqrt(OMEGA_R * (1 + z) ** 4 + OMEGA_M * (1 + z) ** 3 + 1 - OMEGA_M - OMEGA_R)
+
+
+def _ln_integral(f, z, n=2000):
+    """Integrate f(z) dz from 0 to z, stepping evenly in ln(1+z) so very large z works."""
+    return _simpson(lambda u: f(math.exp(u) - 1) * math.exp(u), math.log(1 + z), n)
+
+
+def distance_now_gly(z):
+    """How far away, today, is the place whose light we see at redshift z (comoving distance)."""
+    return C_KMS / H0_KMS_MPC * GLY_PER_MPC * _ln_integral(lambda x: 1 / _e_rad(x), z)
+
+
+def light_travel_gyr(z):
+    """How long light from redshift z has traveled, in billions of years (with radiation)."""
+    return 977.792 / H0_KMS_MPC * _ln_integral(lambda x: 1 / ((1 + x) * _e_rad(x)), z)
+
+
+def fetch_collisions(out):
+    """Collision math for every merger, black-hole encounters, and the edge of the observable universe."""
+    print("Collision math and the edge of the observable universe...")
+    msun_joules = M_SUN_KG * C_SI ** 2
+    rows = []
+    with open(f"{out}/gw_mergers.csv") as f:
+        for r in csv.DictReader(f):
+            m1, m2, mf, z = num(r["mass_1"]), num(r["mass_2"]), num(r["final_mass"]), num(r["redshift"])
+            if not (m1 and m2) or z is None:
+                continue
+            total = m1 + m2
+            radiated = total - mf if mf else None
+            chirp = (m1 * m2) ** 0.6 / total ** 0.2
+            freq = C_SI ** 3 / (6 ** 1.5 * math.pi * G_SI * total * M_SUN_KG)
+            horizon = 2 * G_SI * (mf or total) * M_SUN_KG / C_SI ** 2 / 1000
+            travel = float(f"{lookback_years(z):.4g}")
+            now = float(f"{distance_now_gly(z) * 1e9:.4g}")
+            rows.append([r["event"], MERGER_TYPES.get(r["type"], r["type"]), m1, m2, mf if mf else "",
+                         f"{radiated:.3g}" if radiated else "", f"{radiated * msun_joules:.3g}" if radiated else "",
+                         f"{chirp:.3g}", f"{freq:.0f}", f"{horizon:.0f}", r["redshift"], f"{travel:.4g}", f"{now:.4g}",
+                         f"{now / 1e9:.3g}", f"{travel / 1e9:.3g}"])
+    write_csv(f"{out}/collisions.csv", ["event", "type", "mass_1", "mass_2", "final_mass", "radiated_suns",
+                                        "radiated_joules", "chirp_mass", "merger_freq_hz", "horizon_km", "redshift",
+                                        "light_years", "distance_now_ly", "distance_now_gly", "travel_gyr"], rows)
+
+    encounters = []
+    for bh, mass in ENCOUNTER_BLACK_HOLES:
+        horizon = HORIZON_KM_PER_SUN * mass
+        for obj, m_obj, radius in ENCOUNTER_OBJECTS:
+            tidal = radius * (mass / m_obj) ** (1 / 3)
+            outcome = "Torn apart before reaching the horizon" if tidal > horizon else "Swallowed whole"
+            encounters.append([bh, mass, obj, f"{horizon:.4g}", f"{tidal:.4g}", outcome])
+    write_csv(f"{out}/encounters.csv", ["black_hole", "mass_suns", "object", "horizon_km", "tidal_radius_km", "outcome"],
+              encounters)
+
+    big_z = 1e8   # effectively the Big Bang
+    edge = distance_now_gly(big_z)
+    write_csv(f"{out}/universe_edge.csv", ["age_gyr", "edge_now_gly", "cmb_now_gly", "cmb_light_years_gyr", "cmb_redshift"],
+              [[round(light_travel_gyr(big_z), 2), round(edge, 1), round(distance_now_gly(CMB_REDSHIFT), 1),
+                round(light_travel_gyr(CMB_REDSHIFT), 2), CMB_REDSHIFT]])
+    top = max((r for r in rows if r[5]), key=lambda r: float(r[5]))
+    return {"most_energetic": top[0], "most_energetic_suns": float(top[5]), "universe_edge_gly": round(edge, 1)}
+
+
+# ----------------------------------------------------------------------------
 # Wormholes (research record from arXiv)
 # ----------------------------------------------------------------------------
 
@@ -588,6 +671,7 @@ def main():
     summary.update(fetch_bh_map(args.out, xray_rows))
     summary.update(fetch_gravity(args.out, now.strftime("%Y-%m-%d")))
     summary.update(fetch_light_map(args.out))
+    summary.update(fetch_collisions(args.out))
     if not args.skip_wormholes:
         summary.update(fetch_wormholes(args.out))
 
@@ -603,6 +687,8 @@ def main():
     print(f"Strongest black-hole pull: {summary['strongest_bh_pull']}, {summary['strongest_bh_vs_sun']:.1e} of the Sun's")
     print(f"Light map:                {summary['light_map_objects']:,} objects, farthest {summary['farthest_merger']} "
           f"({summary['farthest_merger_years'] / 1e9:.1f} billion light-years)")
+    print(f"Most energetic collision: {summary['most_energetic']}, {summary['most_energetic_suns']:g} Suns into gravitational waves")
+    print(f"Edge of the observable universe: {summary['universe_edge_gly']} billion light-years away today")
     if "wormhole_papers" in summary:
         print(f"Wormhole papers on arXiv: {summary['wormhole_papers']:,} (confirmed wormholes: 0)")
     print(f"\nCSVs saved in {os.path.abspath(args.out)}")
