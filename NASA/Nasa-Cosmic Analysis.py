@@ -14,7 +14,8 @@ import os
 warnings.filterwarnings("ignore")
 
 # ─────────────────────────────────────────────────────────────
-NASA_API_KEY = "DEMO KEY"  # Replace with your key from api.nasa.gov
+from nasa_env import nasa_api_key  # reads your key from .env (never committed)
+NASA_API_KEY = nasa_api_key()
 OUTPUT_FILE  = "cosmic_analysis_report.txt"
 # ─────────────────────────────────────────────────────────────
 

@@ -39,7 +39,8 @@ from urllib.parse import quote
 
 warnings.filterwarnings("ignore")
 
-NASA_API_KEY = os.environ.get("NASA_API_KEY", "DEMO_KEY")
+from nasa_env import nasa_api_key  # reads your key from .env (never committed)
+NASA_API_KEY = nasa_api_key()
 OUTPUT_FILE  = f"discovery_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.txt"
 
 output_lines = []
