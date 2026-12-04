@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or its data, please cite it as below, and credit the original data sources."
+title: "NASA space census: planets, stars, black holes, gravity and wormholes"
+type: software
+authors:
+  - alias: shymanz
+repository-code: "https://github.com/shymanz/NASA-1"
+license: MIT
+date-released: "2026-12-04"
+keywords:
+  - exoplanets
+  - black holes
+  - gravitational waves
+  - NASA Exoplanet Archive
+  - HEASARC
+  - Gaia
+  - GWOSC
+  - JPL Horizons
+abstract: >-
+  Python scripts that pull public NASA, ESA, GWOSC and arXiv catalogs into tidy CSVs:
+  confirmed exoplanets and their stars, black-hole mergers, X-ray binary and dormant
+  black holes with Gaia distances, gravitational pull on Earth and the Sun from JPL
+  Horizons, a light-travel-time map of every object, and the wormhole research record.

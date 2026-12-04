@@ -6,7 +6,8 @@ from datetime import datetime, timedelta
 #  PASTE YOUR FREE NASA API KEY HERE
 #  Get one in 30 seconds at: https://api.nasa.gov
 # ─────────────────────────────────────────────────────────────
-NASA_API_KEY = "DEMO KEY"  # Replace with your key
+from nasa_env import nasa_api_key  # reads your key from .env (never committed)
+NASA_API_KEY = nasa_api_key()
 
 
 # ═════════════════════════════════════════════════════════════
