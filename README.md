@@ -10,3 +10,18 @@ Some scripts call api.nasa.gov. Keep your key private:
 3. Put your key after `NASA_API_KEY=`.
 
 `.env` is in `.gitignore`, so it is never committed or pushed. Anyone else who downloads the code uses their own key, or NASA's rate-limited `DEMO_KEY` if they have none.
+
+## Data sources
+
+`NASA/space_census.py` pulls only public catalogs and needs no API key. Please credit them if you use the data:
+
+- NASA Exoplanet Archive (Caltech/IPAC), composite planet parameters table
+- NASA HEASARC X-ray binary catalogs (`ritterlmxb`, `hmxbcat2`)
+- ESA Gaia DR3 and Gaia EDR3 distances (Bailer-Jones et al.)
+- GWOSC, the Gravitational Wave Open Science Center (LIGO, Virgo, KAGRA)
+- NASA JPL Horizons
+- arXiv
+
+## License and citation
+
+The code is released under the [MIT License](LICENSE): anyone may use, change and share it, keeping the copyright notice. To cite it, use GitHub's "Cite this repository" button, which reads [CITATION.cff](CITATION.cff).
