@@ -10,7 +10,7 @@
 
 ## Abstract
 
-We present the *Inverse Theory*, a conceptual model of gravity built on three images: a photograph, its negative, and the echo an event leaves behind. Black holes are the photograph, white holes are the negative, echoes are the trace evidence that an event occurred, and a four-dimensional grid carries gravity. We translate each idea into standard general relativity and cosmology and classify every claim as established physics, a new proposal, or a proposal already tested against data. Three elements are fully established: gravity as the geometry of spacetime, the perspective dependence of "push" versus "pull", and the exact time-reversal relation between black-hole and white-hole regions. Two proposals fail in their simplest form: a negative-mass sector that drives cosmic acceleration requires spatial curvature $\Omega_k \approx 2.07$, while Planck and BAO measure $\Omega_k = 0.0007 \pm 0.0019$; and our own search of seven binary black-hole mergers excludes strong, prompt gravitational-wave echoes (amplitude $A \gtrsim 0.1$). Weaker variants survive. We close with three quantitative predictions that would turn the idea into a falsifiable theory, testable with DESI, the Nancy Grace Roman Space Telescope and future gravitational-wave detectors.
+We present the *Inverse Theory*, a conceptual model of gravity built on three images: a photograph, its negative, and the echo an event leaves behind. Black holes are the photograph, white holes are the negative, echoes are the trace evidence that an event occurred, and a four-dimensional grid carries gravity. We translate each idea into standard general relativity and cosmology and classify every claim as established physics, a new proposal, or a proposal already tested against data. Three elements are fully established: gravity as the geometry of spacetime, the perspective dependence of "push" versus "pull", and the exact time-reversal relation between black-hole and white-hole regions. Two proposals fail in their simplest form: a negative-mass sector that drives cosmic acceleration requires spatial curvature $\Omega_k \approx 2.07$, while Planck and BAO measure $\Omega_k = 0.0007 \pm 0.0019$; and our own search of seven binary black-hole mergers excludes strong, prompt gravitational-wave echoes (amplitude $A \gtrsim 0.1$). Weaker variants survive. Laboratory results from CERN show that antimatter falls downward, so it cannot be the theory's negative sector, while confirming the matter–antimatter mirror symmetry the theory builds on. We close with three quantitative predictions that would turn the idea into a falsifiable theory, testable with DESI, the Nancy Grace Roman Space Telescope and future gravitational-wave detectors.
 
 ---
 
@@ -179,6 +179,29 @@ What remains allowed:
 - Echoes weaker than $A \approx 0.1$, or with different spacing or shape.
 - Slow bounces: in the Haggard–Rovelli black-to-white-hole transition, the bounce time scales as $M^2$ in Planck units, far longer than the age of the universe for stellar black holes (Haggard & Rovelli 2015).
 
+### 4.1 Laboratory tests at CERN
+
+Four results from CERN bear on the theory. One rules out an obvious candidate for the negative sector, two confirm the established mirror symmetry the theory relies on, and one supports its choice of a four-dimensional grid.
+
+**Antimatter falls down (disproves antimatter as the negative sheet).** The ALPHA-g experiment released trapped antihydrogen atoms and recorded whether they escaped upward or downward. Most fell, giving an acceleration toward Earth of
+
+$$a_{\bar g} = \left[0.75 \pm 0.13\,(\text{stat.+syst.}) \pm 0.16\,(\text{sim.})\right]g,$$
+
+consistent with ordinary gravity (Anderson et al. 2023). Repulsion, $a_{\bar g} = -g$, is excluded. If antimatter were the negative mass of Section 3.4, opposites would repel and antihydrogen would have risen. **The negative sheet therefore cannot be made of antimatter.** It must be a different, so far unobserved, form of negative energy. This removes the most natural laboratory candidate, but not the proposal itself. AEgIS and GBAR at CERN aim to improve the precision.
+
+**The mirror symmetry holds (supports the established foundation).** The combined operation of swapping matter for antimatter (C), mirroring space (P) and reversing time (T) is an exact symmetry of known physics, the CPT theorem. Its time-reversal part is the same operation $N$ that turns a black hole into a white hole in Section 3.3. ALPHA measured the 1S–2S transition of antihydrogen and found it matches hydrogen to a relative precision of $2 \times 10^{-12}$ (Ahmadi et al. 2018). The "negative photograph" in this exact, symmetry-based sense is confirmed to very high precision. This supports the established part of the theory, not its new proposals.
+
+**The negative is not a perfect copy (refines the theory).** LHCb observed that $\Lambda_b$ baryons and their antiparticles decay at different rates, with an asymmetry of $(2.45 \pm 0.47)\%$, a 5.2-standard-deviation result (LHCb Collaboration 2025). CP symmetry, the mirror without time reversal, is broken. In the theory's language, the photograph and its negative do not match exactly, and the differences are measurable. This is consistent with the theory's idea of blemishes visible only in the negative, but it is ordinary particle physics and does not involve negative mass or gravity.
+
+**No microscopic black holes (supports the four-dimensional grid).** Some theories with extra spatial dimensions predict that the Large Hadron Collider could create tiny black holes. CMS found none and excluded such black holes with minimum masses up to about 10 TeV in the models tested (CMS Collaboration 2018). Within that energy range, this is consistent with the theory's choice of ordinary four-dimensional spacetime as the grid that carries gravity.
+
+| CERN result | What it tests | Effect on the theory |
+|---|---|---|
+| ALPHA-g: antihydrogen falls at about $0.75\,g$, consistent with $1\,g$ | Whether antimatter is negative mass | **Disproves** antimatter as the negative sheet |
+| ALPHA: antihydrogen spectrum matches hydrogen to $2 \times 10^{-12}$ | CPT mirror symmetry | **Supports** the established foundation |
+| LHCb: 5.2σ CP violation in baryon decays | Whether matter and antimatter are exact mirrors | **Refines:** the negative is not a perfect copy |
+| CMS: no black holes below about 10 TeV | Extra dimensions | **Supports** a four-dimensional grid |
+
 ---
 
 ## 5. Discussion
@@ -187,7 +210,7 @@ The Inverse Theory's central images map onto real physics more closely than one 
 
 The theory's new claims fare less well in their simplest forms. A negative-mass sector strong enough to explain cosmic acceleration would curve the universe far beyond what is observed, and strong, prompt echoes are absent from the loudest mergers. These results do not refute the idea outright; they constrain it. A negative sector must mimic a cosmological constant, and any echoes must be faint or slow.
 
-Two broader caveats apply. First, white holes are unstable and have never been observed, so the negative photograph is at present a mathematical object rather than an astronomical one. Second, negative mass has never been detected, and its runaway behavior raises open questions about the stability of any theory that includes it.
+Two broader caveats apply. First, white holes are unstable and have never been observed, so the negative photograph is at present a mathematical object rather than an astronomical one. Second, negative mass has never been detected, and CERN's ALPHA-g experiment shows that antimatter, the most natural candidate, falls down like ordinary matter (Section 4.1). Negative mass's runaway behavior raises open questions about the stability of any theory that includes it.
 
 ---
 
@@ -206,13 +229,17 @@ Each prediction yields a number that data can confirm or rule out. That is what 
 ## References
 
 - Abedi, J., Dykaar, H. & Afshordi, N. 2017, *Phys. Rev. D* 96, 082004.
+- Ahmadi, M., et al. (ALPHA Collaboration) 2018, *Nature* 557, 71.
+- Anderson, E. K., et al. (ALPHA-g Collaboration) 2023, *Nature* 621, 716.
 - Anchordoqui, L. A., Romero, G. E., Torres, D. F. & Andruchow, I. 1999, "In search for natural wormholes", arXiv:astro-ph/9904399.
 - Bondi, H. 1957, *Rev. Mod. Phys.* 29, 423.
 - Christodoulou, D. 1991, *Phys. Rev. Lett.* 67, 1486.
+- CMS Collaboration 2018, *J. High Energy Phys.* 11, 042.
 - DESI Collaboration 2025, arXiv:2503.14738.
 - Eardley, D. M. 1974, *Phys. Rev. Lett.* 33, 442.
 - Favata, M. 2010, arXiv:1003.3486.
 - Haggard, H. M. & Rovelli, C. 2015, *Phys. Rev. D* 92, 104020.
+- LHCb Collaboration 2025, *Nature* 643, 1223.
 - Petit, J.-P. & d'Agostini, G. 2014, *Astrophys. Space Sci.* 354, 611.
 - Planck Collaboration 2020, *A&A* 641, A6.
 - Takahashi, R. & Asada, H. 2013, *ApJ* 768, L16.
