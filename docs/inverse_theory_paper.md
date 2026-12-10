@@ -10,7 +10,7 @@
 
 ## Abstract
 
-We present the *Inverse Theory*, a conceptual model of gravity built on three images: a photograph, its negative, and the echo an event leaves behind. Black holes are the photograph, white holes are the negative, echoes are the trace evidence that an event occurred, and a four-dimensional grid carries gravity. We translate each idea into standard general relativity and cosmology and classify every claim as established physics, a new proposal, or a proposal already tested against data. Three elements are fully established: gravity as the geometry of spacetime, the perspective dependence of "push" versus "pull", and the exact time-reversal relation between black-hole and white-hole regions. Two proposals fail in their simplest form: a negative-mass sector that drives cosmic acceleration requires spatial curvature $\Omega_k \approx 2.07$, while Planck and BAO measure $\Omega_k = 0.0007 \pm 0.0019$; and our own search of seven binary black-hole mergers excludes strong, prompt gravitational-wave echoes (amplitude $A \gtrsim 0.1$). Weaker variants survive. Laboratory results from CERN show that antimatter falls downward, so it cannot be the theory's negative sector, while confirming the matter–antimatter mirror symmetry the theory builds on. We close with three quantitative predictions that would turn the idea into a falsifiable theory, testable with DESI, the Nancy Grace Roman Space Telescope and future gravitational-wave detectors.
+We present the *Inverse Theory*, a conceptual model of gravity built on three images: a photograph, its negative, and the echo an event leaves behind. Black holes are the photograph, white holes are the negative, echoes are the trace evidence that an event occurred, and a four-dimensional grid carries gravity. We translate each idea into standard general relativity and cosmology and classify every claim as established physics, a new proposal, or a proposal already tested against data. Three elements are fully established: gravity as the geometry of spacetime, the perspective dependence of "push" versus "pull", and the exact time-reversal relation between black-hole and white-hole regions. Two proposals fail in their simplest form: a negative-mass sector that drives cosmic acceleration requires spatial curvature $\Omega_k \approx 2.07$, while Planck and BAO measure $\Omega_k = 0.0007 \pm 0.0019$; and our own search of seven binary black-hole mergers excludes strong, prompt gravitational-wave echoes (amplitude $A \gtrsim 0.1$). Weaker variants survive. Laboratory results from CERN show that antimatter falls downward, so it cannot be the theory's negative sector. Dark matter also attracts, so we place it in the photograph as hidden detail revealed only through gravity, and identify the negative sheet with dark energy. CERN's results also confirm the matter–antimatter mirror symmetry the theory builds on. We close with three quantitative predictions that would turn the idea into a falsifiable theory, testable with DESI, the Nancy Grace Roman Space Telescope and future gravitational-wave detectors.
 
 ---
 
@@ -162,6 +162,27 @@ $$\Delta t \approx \frac{4GM}{c^3}\left(1 + \frac{1}{\sqrt{1-a^2}}\right)\ln\fra
 
 where $M$ is the remnant mass and $a$ its dimensionless spin. For GW150914 ($M = 67.8\,M_\odot$, $a = 0.68$) this gives 0.289 s, within 2% of the published 0.296 s.
 
+### 3.9 Dark matter: hidden detail in the photograph (Established evidence; Proposal for its role)
+
+Since antimatter falls like ordinary matter (Section 4.1), it cannot fill the negative sheet. Dark matter is a natural second candidate, but the evidence places it in the photograph, not the negative, because it attracts ordinary matter:
+
+- **Rotation curves.** Stars and gas in the outer parts of galaxies orbit faster than the visible mass can hold them, starting with Rubin & Ford's (1970) survey of Andromeda. The extra pull comes from unseen mass.
+- **Lensing.** Around galaxies and clusters, light bends inward ($\kappa > 0$). Negative mass would bend it outward (Section 3.7).
+- **The Bullet Cluster.** In this collision of two galaxy clusters, weak lensing places most of the mass with the galaxies, offset at 8σ from the hot gas that holds most of the ordinary matter (Clowe et al. 2006).
+- **The cosmic microwave background.** Planck measures $\Omega_c h^2 = 0.120$ for dark matter against $\Omega_b h^2 = 0.0224$ for ordinary matter, a ratio of about 5 to 1 (Planck Collaboration 2020).
+
+Dark matter therefore has positive mass. It does, however, match the theory's original image closely: a negative reveals "blemishes you never knew were there." In ordinary light dark matter is invisible; seen through gravity's filter, lensing and orbital speeds, it appears and outweighs visible matter about five to one. This gives a three-part version of the theory that agrees with every observation discussed here:
+
+| Component | Role in the theory | Evidence |
+|---|---|---|
+| Visible matter | The photograph | Light |
+| Dark matter | Hidden detail in the photograph, revealed only through gravity's filter | Rotation curves, lensing, Bullet Cluster, CMB |
+| Dark energy | The negative sheet: a push in our view, a pull in the negative | Accelerating expansion (Section 3.6) |
+
+In this version, the only new claim is that dark energy is the negative sheet, which requires the dark-energy-like behavior described in Section 3.6 and is tested by prediction 1 in Section 6.
+
+*A riskier alternative.* Farnes (2018) proposed that a single negative-mass fluid explains both dark matter and dark energy. Socas-Navarro (2019) showed that the model predicts the wrong shape and density for galaxy halos and that its runaway effect would send galaxies moving at nearly the speed of light. This paper therefore keeps dark matter as positive mass.
+
 ---
 
 ## 4. Observational Tests and Results
@@ -187,7 +208,7 @@ Four results from CERN bear on the theory. One rules out an obvious candidate fo
 
 $$a_{\bar g} = \left[0.75 \pm 0.13\,(\text{stat.+syst.}) \pm 0.16\,(\text{sim.})\right]g,$$
 
-consistent with ordinary gravity (Anderson et al. 2023). Repulsion, $a_{\bar g} = -g$, is excluded. If antimatter were the negative mass of Section 3.4, opposites would repel and antihydrogen would have risen. **The negative sheet therefore cannot be made of antimatter.** It must be a different, so far unobserved, form of negative energy. This removes the most natural laboratory candidate, but not the proposal itself. AEgIS and GBAR at CERN aim to improve the precision.
+consistent with ordinary gravity (Anderson et al. 2023). Repulsion, $a_{\bar g} = -g$, is excluded. If antimatter were the negative mass of Section 3.4, opposites would repel and antihydrogen would have risen. **The negative sheet therefore cannot be made of antimatter.** It must be a different, so far unobserved, form of negative energy; Section 3.9 explains why dark matter cannot fill that role either, and why dark energy remains the candidate. This removes the most natural laboratory candidate, but not the proposal itself. AEgIS and GBAR at CERN aim to improve the precision.
 
 **The mirror symmetry holds (supports the established foundation).** The combined operation of swapping matter for antimatter (C), mirroring space (P) and reversing time (T) is an exact symmetry of known physics, the CPT theorem. Its time-reversal part is the same operation $N$ that turns a black hole into a white hole in Section 3.3. ALPHA measured the 1S–2S transition of antihydrogen and found it matches hydrogen to a relative precision of $2 \times 10^{-12}$ (Ahmadi et al. 2018). The "negative photograph" in this exact, symmetry-based sense is confirmed to very high precision. This supports the established part of the theory, not its new proposals.
 
@@ -216,7 +237,7 @@ Two broader caveats apply. First, white holes are unstable and have never been o
 
 ## 6. Conclusion and Predictions
 
-The Inverse Theory offers an intuitive picture of gravity as a photograph and its negative, connected by echoes on a four-dimensional grid. Its established elements agree with Einstein's theory; its new elements are testable, and the simplest versions are already excluded. To become a complete, falsifiable theory, it must make three quantitative predictions:
+The Inverse Theory offers an intuitive picture of gravity as a photograph and its negative, connected by echoes on a four-dimensional grid. Its established elements agree with Einstein's theory; its new elements are testable, and the simplest versions are already excluded. Its most consistent form treats visible matter as the photograph, dark matter as hidden detail in that photograph revealed through gravity, and dark energy as the negative. To become a complete, falsifiable theory, it must make three quantitative predictions:
 
 1. **The negative sector's equation of state, $w^{-}(z)$**, chosen to keep the universe flat while producing the observed acceleration. Its predicted dark-energy history can be compared directly with DESI and Roman.
 2. **A negative-lensing rate**: the number of $\kappa < 0$ regions per square degree, beyond ordinary voids, that Roman should detect.
@@ -234,13 +255,17 @@ Each prediction yields a number that data can confirm or rule out. That is what 
 - Anchordoqui, L. A., Romero, G. E., Torres, D. F. & Andruchow, I. 1999, "In search for natural wormholes", arXiv:astro-ph/9904399.
 - Bondi, H. 1957, *Rev. Mod. Phys.* 29, 423.
 - Christodoulou, D. 1991, *Phys. Rev. Lett.* 67, 1486.
+- Clowe, D., et al. 2006, *ApJ* 648, L109.
 - CMS Collaboration 2018, *J. High Energy Phys.* 11, 042.
 - DESI Collaboration 2025, arXiv:2503.14738.
 - Eardley, D. M. 1974, *Phys. Rev. Lett.* 33, 442.
+- Farnes, J. S. 2018, *A&A* 620, A92.
 - Favata, M. 2010, arXiv:1003.3486.
 - Haggard, H. M. & Rovelli, C. 2015, *Phys. Rev. D* 92, 104020.
 - LHCb Collaboration 2025, *Nature* 643, 1223.
 - Petit, J.-P. & d'Agostini, G. 2014, *Astrophys. Space Sci.* 354, 611.
 - Planck Collaboration 2020, *A&A* 641, A6.
+- Rubin, V. C. & Ford, W. K. 1970, *ApJ* 159, 379.
+- Socas-Navarro, H. 2019, *A&A* 626, A5.
 - Takahashi, R. & Asada, H. 2013, *ApJ* 768, L16.
 - Thorne, K. S. 1992, *Phys. Rev. D* 45, 520.
