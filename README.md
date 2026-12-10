@@ -25,6 +25,20 @@ Some scripts call api.nasa.gov. Keep your key private:
 - GWOSC, the Gravitational Wave Open Science Center (LIGO, Virgo, KAGRA)
 - NASA JPL Horizons
 - arXiv
+- SDSS reverberation-mapping project (Grier et al. 2017, VizieR `J/ApJ/851/21`)
+- DESI DR2 baryon acoustic oscillations (DESI Collaboration 2025, arXiv:2503.14738)
+
+## Running it on a Mac
+
+macOS names Python `python3`, so `python` gives "command not found". Make a project environment once, then use it:
+
+```
+python3 -m venv venv
+venv/bin/pip install -r requirements.txt numpy scipy h5py
+venv/bin/python NASA/space_census.py --echoes
+```
+
+`venv/` is in `.gitignore`. Slow or busy servers (ESA Gaia, GWOSC and others) are retried automatically.
 
 ## Black-hole echo search
 
@@ -34,10 +48,20 @@ The search reads LIGO Hanford and Livingston strain data from GWOSC for seven of
 
 ```
 pip install numpy scipy h5py
-python NASA/space_census.py --echoes
+python3 NASA/space_census.py --echoes
 ```
 
 The results go to `echoes.csv` and `echo_trace.csv`. In a test with fake echoes added to GW250114, the search caught echoes at 10% of the merger's strength (p = 0.001) but not at 3%. This is a simple, open search, not the full analysis LIGO teams run, so a low p-value would be a reason to look closer, not a discovery.
+
+## Echo map
+
+Every census run also writes `echo_map.csv` and `bao_echo.csv`: everything whose distance or size is known from an echo.
+
+- **Radar and laser echoes:** the Moon and planets, with today's round-trip time.
+- **Light echoes:** six stars and supernovae whose flashes reflected off dust, including Tycho's 1572 supernova and V838 Monocerotis.
+- **Black-hole echoes:** 44 quasars from the SDSS reverberation-mapping project, whose gas lights up days after the black hole flickers. The delay gives the gas's distance and the black hole's mass.
+- **The Big Bang's sound echo:** DESI's measurements of the ripple frozen into where galaxies sit, used as a ruler out to 18.7 billion light-years. They agree with the Planck model to within 2%.
+- **Merger echo searches:** the seven mergers from the echo search above, when it has run.
 
 ## Coming next
 
@@ -60,5 +84,5 @@ To run it from the code instead:
 
 ```bash
 pip install -r requirements.txt
-python NASA/space_census_app.py
+python3 NASA/space_census_app.py
 ```

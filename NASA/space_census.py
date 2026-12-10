@@ -52,9 +52,29 @@ BH_MIN_MASS = 3.0
 # Helpers
 # ----------------------------------------------------------------------------
 
+RETRY_CODES = (408, 429, 500, 502, 503, 504)
+
+
+def http_get(url, tries=5, **kw):
+    """requests.get that waits and retries when a server is slow, busy or drops the connection."""
+    for attempt in range(tries):
+        try:
+            r = requests.get(url, **kw)
+            if r.status_code not in RETRY_CODES:
+                r.raise_for_status()
+                return r
+            err = f"HTTP {r.status_code}"
+        except (requests.ConnectionError, requests.Timeout) as e:
+            err = type(e).__name__
+        if attempt == tries - 1:
+            raise RuntimeError(f"{url.split('/')[2]} kept failing ({err}) after {tries} tries")
+        wait = 10 * (attempt + 1)
+        print(f"  {url.split('/')[2]}: {err}, trying again in {wait} s")
+        time.sleep(wait)
+
 def exo_query(adql):
     """Run an ADQL query on the Exoplanet Archive and return a list of dicts."""
-    r = requests.get(EXO_TAP, params={"query": adql, "format": "csv"}, timeout=TIMEOUT)
+    r = http_get(EXO_TAP, params={"query": adql, "format": "csv"}, timeout=TIMEOUT)
     r.raise_for_status()
     if r.text.lstrip().startswith("<"):
         raise RuntimeError(f"Exoplanet Archive error for query:\n{adql}\n{r.text[:500]}")
@@ -67,7 +87,7 @@ def heasarc_query(adql):
         from astropy.io.votable import parse_single_table
     except ImportError as e:
         raise SystemExit("astropy is required for the HEASARC catalogs: pip install astropy") from e
-    r = requests.get(HEASARC_TAP, params={"REQUEST": "doQuery", "LANG": "ADQL", "QUERY": adql}, timeout=TIMEOUT)
+    r = http_get(HEASARC_TAP, params={"REQUEST": "doQuery", "LANG": "ADQL", "QUERY": adql}, timeout=TIMEOUT)
     r.raise_for_status()
     return parse_single_table(io.BytesIO(r.content)).to_table()
 
@@ -171,7 +191,7 @@ def merger_type(m1, m2):
 
 def fetch_gw(out):
     print("GWOSC gravitational-wave events...")
-    events = requests.get(GWOSC_EVENTS, timeout=TIMEOUT).json()["events"]
+    events = http_get(GWOSC_EVENTS, timeout=TIMEOUT).json()["events"]
     skip = ("marginal", "auxiliary", "Preliminary", "Initial_LIGO")
     latest = {}
     for e in events.values():
@@ -256,7 +276,7 @@ MIN_PARALLAX_SNR = 2
 
 
 def gaia_query(adql):
-    r = requests.get(GAIA_TAP, params={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": adql}, timeout=300)
+    r = http_get(GAIA_TAP, params={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": adql}, timeout=300)
     r.raise_for_status()
     return list(csv.DictReader(io.StringIO(r.text)))
 
@@ -323,7 +343,7 @@ def horizons(body, center, day):
     params = {"format": "text", "COMMAND": f"'{body}'", "OBJ_DATA": "'YES'", "MAKE_EPHEM": "'YES'",
               "EPHEM_TYPE": "'VECTORS'", "CENTER": f"'500@{center}'", "START_TIME": f"'{day}'",
               "STOP_TIME": f"'{day}T00:01'", "STEP_SIZE": "'1m'", "VEC_TABLE": "'2'", "OUT_UNITS": "'KM-S'"}
-    r = requests.get(HORIZONS_API, params=params, timeout=TIMEOUT)
+    r = http_get(HORIZONS_API, params=params, timeout=TIMEOUT)
     r.raise_for_status()
     text = r.text
     block = text.split("$$SOE")[1]
@@ -598,6 +618,140 @@ WORMHOLE_SEARCHES = [
 ]
 
 
+# ----------------------------------------------------------------------------
+# Echo map: the universe measured by echoes
+# ----------------------------------------------------------------------------
+
+VIZIER_ASU = ["https://vizier.cfa.harvard.edu/viz-bin/asu-tsv", "https://vizier.cds.unistra.fr/viz-bin/asu-tsv"]
+SDSS_RM = "J/ApJ/851/21"   # Grier et al. 2017, SDSS reverberation-mapping project, first-year lags
+
+# Bodies whose distances have been measured by bouncing radar or laser light off them.
+RADAR_TARGETS = {
+    "Moon": "Laser: Apollo retroreflectors, ranged to millimeters",
+    "Mercury": "Radar: tested Einstein's delay of light near the Sun",
+    "Venus": "Radar: first planet echo (1961), fixed the size of the solar system",
+    "Mars": "Radar: surface and ice mapping",
+    "Jupiter": "Radar: echoes from its icy moons",
+    "Saturn": "Radar: echoes from its rings and Titan",
+}
+
+# Light echoes: a flash reflecting off dust reaches us later than the flash itself.
+# [name, light-years, galactic l, b, extra light-years of path (echo delay in years), what it showed, source]
+LIGHT_ECHOES = [
+    ["RS Puppis", 6500, 252.4, -0.2, None, "A pulsing star whose 41-day light echoes in its dust measured its distance to 1%", "Kervella et al. 2008"],
+    ["Eta Carinae", 7500, 287.6, -0.6, 160, "Echoes of its 1840s Great Eruption, seen again 160 years later", "Rest et al. 2012"],
+    ["Tycho's supernova (1572)", 9000, 120.1, 1.4, 436, "The 1572 explosion's echo showed it was a white dwarf blowing up (type Ia)", "Krause et al. 2008"],
+    ["Cassiopeia A supernova (about 1680)", 11000, 111.7, -2.1, 330, "An echo revealed the spectrum of a supernova nobody recorded seeing", "Krause et al. 2008; Rest et al. 2008"],
+    ["V838 Monocerotis", 19900, 217.8, 1.0, 4, "Its 2002 outburst lit up shells of dust, which Hubble watched expand; the echo gave its distance", "Sparks et al. 2008"],
+    ["Supernova 1987A", 168000, 279.7, -31.9, 1, "Rings of echoes from dust sheets in front of it in the Large Magellanic Cloud", "Crotts 1988"],
+]
+
+# DESI DR2 baryon acoustic oscillations (arXiv:2503.14738, Table 4): the "sound echo" of the Big Bang.
+# [tracer, z_eff, DV/rd, err, DM/rd, err, DH/rd, err]
+DESI_DR2_BAO = [
+    ["Bright galaxies (BGS)", 0.295, 7.942, 0.075, None, None, None, None],
+    ["Red galaxies 1 (LRG1)", 0.510, 12.720, 0.099, 13.588, 0.167, 21.863, 0.425],
+    ["Red galaxies 2 (LRG2)", 0.706, 16.050, 0.110, 17.351, 0.177, 19.455, 0.330],
+    ["Red and star-forming galaxies (LRG3+ELG1)", 0.934, 19.721, 0.091, 21.576, 0.152, 17.641, 0.193],
+    ["Star-forming galaxies (ELG2)", 1.321, 24.252, 0.174, 27.601, 0.318, 14.176, 0.221],
+    ["Quasars (QSO)", 1.484, 26.055, 0.398, 30.512, 0.760, 12.817, 0.516],
+    ["Quasar light through gas (Lyman-alpha)", 2.330, 31.267, 0.256, 38.988, 0.531, 8.632, 0.101],
+]
+SOUND_HORIZON_MPC = 147.05    # r_d for Planck 2018, as DESI quotes it
+LY_PER_MPC = 3.26156e6
+
+
+def vizier_table(source, columns, where=None):
+    """A VizieR table as a list of dicts, from the Harvard mirror (falling back to CDS)."""
+    params = {"-source": source, "-out.max": "unlimited", "-out": ",".join(columns)}
+    params.update(where or {})
+    last = None
+    for url in VIZIER_ASU:
+        try:
+            text = http_get(url, params=params, timeout=TIMEOUT, tries=3).text
+        except RuntimeError as e:
+            last = e
+            continue
+        lines = [ln for ln in text.splitlines() if ln and not ln.startswith("#")]
+        if len(lines) < 3:
+            continue
+        head = [h.strip() for h in lines[0].split("\t")]
+        return [dict(zip(head, (v.strip() for v in ln.split("\t")))) for ln in lines[3:]]
+    raise RuntimeError(f"VizieR table {source} unavailable ({last})")
+
+
+def _galactic(ra, dec):
+    from astropy.coordinates import SkyCoord
+    g = SkyCoord(ra=ra, dec=dec, unit="deg").galactic
+    return round(g.l.deg, 2), round(g.b.deg, 2)
+
+
+def fetch_echo_map(out):
+    """Everything whose distance or size we know from an echo, from radar pings to the Big Bang's sound."""
+    print("Echo map (radar, light echoes, black-hole echoes, the Big Bang's sound echo)...")
+    year_s = 3.15576e7   # light covers one light-year per year
+    rows = []
+
+    with open(f"{out}/gravity.csv") as f:
+        grav = {r["body"]: r for r in csv.DictReader(f)}
+    for body, note in RADAR_TARGETS.items():
+        r = grav.get(body)
+        if not r:
+            continue
+        ly = float(r["distance_ly"])
+        rows.append(["Radar or laser echo", body, f"{ly:.4g}", r["gal_l"], r["gal_b"],
+                     f"{2 * ly * year_s:.4g}", f"{note}. Today the echo returns {2 * ly * year_s:,.1f} s after the ping."])
+
+    for name, ly, l, b, delay_yr, note, src in LIGHT_ECHOES:
+        rows.append(["Light echo", name, ly, l, b, f"{delay_yr * year_s:.4g}" if delay_yr else "", f"{note} ({src})."])
+
+    rm = vizier_table(SDSS_RM + "/results", ["RMID", "z", "tau", "MBH", "Band"], {"Band": "Hb"})
+    pos = {r["RMID"]: r for r in vizier_table(SDSS_RM + "/table1", ["RMID", "RAJ2000", "DEJ2000"])}
+    for r in rm:
+        p = pos.get(r["RMID"])
+        if not p or not r.get("tau"):
+            continue
+        z, tau, m = float(r["z"]), float(r["tau"]), float(r["MBH"]) * 1e7
+        l, b = _galactic(float(p["RAJ2000"]), float(p["DEJ2000"]))
+        rows.append(["Black-hole echo (reverberation)", f"SDSS-RM quasar {r['RMID']}", f"{lookback_years(z):.4g}", l, b,
+                     f"{tau * 86400:.4g}",
+                     f"Its glowing gas echoes the black hole's flicker {tau:g} days later, so the gas is {tau:g} light-days out, "
+                     f"and the black hole weighs about {m / 1e6:,.0f} million Suns (redshift {z:g}; Grier et al. 2017)."])
+
+    bao = []
+    for name, z, dv, dv_e, dm, dm_e, dh, dh_e in DESI_DR2_BAO:
+        model_dm = distance_now_gly(z) * 1e9 / LY_PER_MPC          # comoving distance in Mpc, Planck 2018
+        model_dh = C_KMS / H0_KMS_MPC / _e_rad(z)
+        if dm is not None:
+            measured, model, what = dm * SOUND_HORIZON_MPC, model_dm, "comoving distance"
+        else:
+            measured, model, what = dv * SOUND_HORIZON_MPC, (z * model_dm ** 2 * model_dh) ** (1 / 3), "averaged distance"
+        bao.append([name, z, dv, dv_e, dm if dm is not None else "", dm_e if dm_e is not None else "",
+                    dh if dh is not None else "", dh_e if dh_e is not None else "",
+                    f"{measured * LY_PER_MPC / 1e9:.4g}", f"{model * LY_PER_MPC / 1e9:.4g}",
+                    f"{100 * (measured / model - 1):+.1f}", what])
+        rows.append(["Big Bang sound echo (DESI)", name, f"{lookback_years(z):.4g}", "", "", "",
+                     f"The Big Bang's frozen sound ripple ({SOUND_HORIZON_MPC * LY_PER_MPC / 1e6:,.0f} million light-years across "
+                     f"today) used as a ruler: the {what} measures {measured * LY_PER_MPC / 1e9:.2f} billion light-years "
+                     f"(DESI DR2, redshift {z})."])
+
+    if os.path.exists(f"{out}/echoes.csv") and os.path.exists(f"{out}/collisions.csv"):
+        with open(f"{out}/collisions.csv") as f:
+            dist = {r["event"]: r["light_years"] for r in csv.DictReader(f)}
+        with open(f"{out}/echoes.csv") as f:
+            for r in csv.DictReader(f):
+                if r["event"] in dist:
+                    rows.append(["Gravitational-wave echo search", r["event"], dist[r["event"]], "", "",
+                                 r["predicted_delay_s"],
+                                 f"Listened for echoes {r['predicted_delay_s']} s apart after the merger: "
+                                 f"{r['verdict'].lower()} (p = {r['p_value']})."])
+
+    write_csv(f"{out}/echo_map.csv", ["kind", "name", "light_years", "gal_l", "gal_b", "echo_seconds", "detail"], rows)
+    write_csv(f"{out}/bao_echo.csv", ["tracer", "z_eff", "dv_over_rd", "dv_err", "dm_over_rd", "dm_err", "dh_over_rd",
+                                      "dh_err", "echo_distance_gly", "model_distance_gly", "difference_pct", "distance_kind"], bao)
+    return {"echo_map_objects": len(rows), "reverberation_quasars": sum(r[0].startswith("Black-hole") for r in rows)}
+
+
 def arxiv_page(query, start, size):
     """One page of arXiv results, sorted oldest first. arXiv asks for ~3 s between calls."""
     params = {"search_query": query, "start": start, "max_results": size,
@@ -676,6 +830,10 @@ def run_census(out="space_census_data", skip_wormholes=False, echoes=False):
         rows = fetch_echoes(out)
         summary["echo_events"] = len(rows)
         summary["echo_min_p"] = min((r["p_value"] for r in rows), default=None)
+    try:
+        summary.update(fetch_echo_map(out))
+    except (RuntimeError, OSError) as e:
+        print(f"  echo map skipped: {e}")
 
     with open(f"{out}/summary.json", "w") as f:
         json.dump(summary, f, indent=2)
