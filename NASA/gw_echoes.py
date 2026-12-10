@@ -4,10 +4,11 @@ If a black hole's horizon were replaced by a surface that bounces waves back
 (as in black-to-white-hole and other "bounce" ideas), the ringdown after a merger
 would be followed by fainter copies of itself, spaced by a predictable delay:
 
-    dt_echo = (4 G M / c^3) * (1 + 1 / sqrt(1 - a^2)) * ln(M / M_planck)
+    dt_echo ~ (4 G M / c^3) * (1 + 1 / sqrt(1 - a^2)) * ln(M / M_planck)
 
 M is the final mass as the detectors see it (source mass times 1 + z) and a is its
-spin (Abedi, Dykaar & Afshordi 2017). Standard general relativity predicts no echoes.
+spin (the leading term of Eq. 2 in Abedi, Dykaar & Afshordi 2017, about 2% below
+the exact value). Standard general relativity predicts no echoes.
 
 Method, per event and detector:
   1. Read about 8 minutes of 4 kHz strain around the merger from GWOSC. Only the parts

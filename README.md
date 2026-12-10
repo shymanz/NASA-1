@@ -63,6 +63,10 @@ Every census run also writes `echo_map.csv` and `bao_echo.csv`: everything whose
 - **The Big Bang's sound echo:** DESI's measurements of the ripple frozen into where galaxies sit, used as a ruler out to 18.7 billion light-years. They agree with the Planck model to within 2%.
 - **Merger echo searches:** the seven mergers from the echo search above, when it has run.
 
+## Theory: photograph, negative and echo
+
+[docs/theory_math.md](docs/theory_math.md) writes out the math behind this project's theory: black holes as the photograph, white holes as the negative, echoes as the proof an event happened, and a 4-dimensional grid for gravity. Each idea is marked as established physics, a proposal, or tested against data, and every reference was checked against Crossref, arXiv or the paper itself.
+
 ## Coming next
 
 - Gravity by shape and spin: a lopsided body and a spinning black hole on the gravity map, with pull arrows that bend away from the center.
