@@ -1,0 +1,35 @@
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#04060d;color:#e9eefc;font:16px/1.65 Inter,system-ui,sans-serif}
+a{color:#a9c4ff}
+header.nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid #1c2540}
+header.nav b{font:700 17px "Space Grotesk",sans-serif;margin-right:auto}
+header.nav a{text-decoration:none;color:#9aa6c4}
+header.nav a[aria-current]{color:#e9eefc}
+main{max-width:980px;margin:0 auto;padding:28px max(5vw,16px) 60px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.4vw,46px);margin:.2em 0 .3em}
+h2{font-size:26px;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid #1c2540}
+h3{font-size:19px;margin:1.4em 0 .4em}
+.lede{color:#9aa6c4;font-size:18px;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}
+.kpi{background:#0b1020;border:1px solid #1c2540;border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif}
+.kpi span{color:#9aa6c4;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:18px 0}
+.card{display:block;background:#0b1020;border:1px solid #1c2540;border-left:3px solid var(--c,#a9c4ff);border-radius:10px;padding:14px 16px;text-decoration:none;color:#e9eefc}
+.card:hover{background:#121a33}
+.card b{font:700 18px "Space Grotesk",sans-serif}
+.card span{display:block;color:#9aa6c4;font-size:14px;margin-top:4px}
+figure{margin:18px 0}
+figure img{width:100%;height:auto;border:1px solid #1c2540;border-radius:10px}
+figcaption{color:#9aa6c4;font-size:14px;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid #1c2540;padding:7px 10px;text-align:left;vertical-align:top}
+th{color:#9aa6c4;font-weight:600}
+code{background:#0b1020;padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#0b1020;border:1px solid #1c2540;border-radius:8px;padding:12px 14px;overflow-x:auto}
+pre code{background:none;padding:0}
+.note{color:#9aa6c4;font-size:14px}
+mjx-container{overflow-x:auto;overflow-y:hidden}
+footer{color:#9aa6c4;font-size:13px;border-top:1px solid #1c2540;margin-top:40px;padding-top:14px}

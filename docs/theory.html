@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The math behind the Inverse Theory: Open Space Census</title>
+<meta name="description" content="Each idea of the Inverse Theory in standard equations, marked established, proposal or tested.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head><body>
+<header class="nav"><b>Open Space Census</b><a href="index.html">Home</a><a href="spacetime_grid.html">Spacetime grid</a><a href="paper.html">Paper</a><a href="theory.html" aria-current=page>Math</a><a href="data.html">Data</a><a href="https://github.com/shymanz/NASA-1">Code</a></header>
+<main>
+<h1>The math behind the Photograph–Negative–Echo theory</h1>
+<p>The theory has four ideas: black holes are the photograph, white holes are the negative, echoes are the proof an event happened, and a 4-dimensional grid carries gravity. This note writes each idea in the equations physicists already use, then shows where the theory agrees with them, where it adds something new, and how to test the new parts.</p>
+<p>Labels used below:</p>
+<ul>
+<li><strong>Established</strong>: standard physics, tested.</li>
+<li><strong>Proposal</strong>: what this theory adds; not established.</li>
+<li><strong>Test</strong>: a measurement that could prove the proposal wrong.</li>
+</ul>
+<hr />
+<h2>1. The 4-dimensional grid (Established)</h2>
+<p>The "Tron grid" is spacetime: three space axes and one time axis, with coordinates \(x^\mu = (ct, x, y, z)\). Distances on the grid are set by the metric \(g_{\mu\nu}\):</p>
+<p>\[ds^2 = g_{\mu\nu}\,dx^\mu dx^\nu .\]</p>
+<p>Mass and energy bend the grid (Einstein's field equations):</p>
+<p>\[G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4}\,T_{\mu\nu},\]</p>
+<p>where \(G_{\mu\nu}\) measures the bending, \(T_{\mu\nu}\) is the matter and energy present, and \(\Lambda\) is dark energy.</p>
+<p><strong>Nothing pushes or pulls.</strong> Objects with no force on them follow the straightest possible path through the bent grid (the geodesic equation):</p>
+<p>\[\frac{d^2x^\mu}{d\tau^2} + \Gamma^\mu_{\alpha\beta}\,\frac{dx^\alpha}{d\tau}\frac{dx^\beta}{d\tau} = 0 .\]</p>
+<p>What we call the pull of gravity is the \(\Gamma\) term, which is the shape of the grid. This already matches the theory's line "gravity only pulls, and direction is set by position."</p>
+<h2>2. Perspective: floor and ceiling (Established)</h2>
+<p>Far from black holes, the grid's bending reduces to Newton's potential \(\Phi = -GM/r\), and the acceleration is</p>
+<p>\[\vec a = -\nabla \Phi = -\frac{GM}{r^2}\,\hat r .\]</p>
+<p>An observer hanging upside down uses axes flipped by a rotation matrix \(R\). With \(y\) flipped, \(R = \mathrm{diag}(1,-1,1)\), and they measure</p>
+<p>\[\vec a\,' = R\,\vec a .\]</p>
+<p>The floor observer sees the ball's acceleration as \((0,-g,0)\): down, pulled toward them. The ceiling observer sees \((0,+g,0)\): "up" in their axes, so it looks pushed away from them. <strong>Both are correct.</strong> Direction depends on perspective, as the theory says.</p>
+<p>What both must agree on is the distance \(s\) between the ball and Earth, which doesn't change under rotation:</p>
+<p>\[\frac{d^2 s}{dt^2} &lt; 0 \quad\text{for both observers.}\]</p>
+<p>In full general relativity, this agreement is the geodesic-deviation equation. The separation \(\xi\) between nearby objects changes by the grid's curvature \(R^\mu{}_{\nu\rho\sigma}\), the same for every observer:</p>
+<p>\[\frac{D^2\xi^\mu}{d\tau^2} = -R^\mu{}_{\nu\rho\sigma}\,u^\nu \xi^\rho u^\sigma .\]</p>
+<p><strong>So:</strong> "push" versus "pull" is perspective, but "getting closer" is physics. This part of the theory is Einstein's covariance, the rule that physics doesn't depend on which way you face.</p>
+<h3>Shape and spin set the direction (Established)</h3>
+<p>A lopsided body's pull isn't aimed at its center. For a body of radius \(R_b\):</p>
+<p>\[\Phi(r,\theta) = -\frac{GM}{r}\Big[1 - \sum_{n\ge 2} J_n \Big(\frac{R_b}{r}\Big)^n P_n(\cos\theta)\Big],\]</p>
+<p>where the \(J_n\) measure the lopsidedness (Earth's \(J_2 = 1.08\times10^{-3}\)).</p>
+<p>A spinning mass with angular momentum \(\vec J\) drags the grid around with it (frame dragging):</p>
+<p>\[\vec\Omega_{\rm LT} = \frac{G}{c^2 r^3}\Big[3(\vec J\cdot\hat r)\hat r - \vec J\Big].\]</p>
+<p>Gravity Probe B measured this around Earth.</p>
+<hr />
+<h2>3. The photograph and the negative: black holes and white holes</h2>
+<h3>The mirror already exists in Einstein's math (Established math)</h3>
+<p>The complete black-hole solution, in Kruskal coordinates \((T, X)\), is</p>
+<p>\[\Big(\frac{r}{r_s} - 1\Big)e^{r/r_s} = X^2 - T^2, \qquad r_s = \frac{2GM}{c^2}.\]</p>
+<p>It has four regions:</p>
+<ul>
+<li>I: our universe.</li>
+<li>II: the black hole (\(T &gt; |X|\)): everything falls in.</li>
+<li>III: a second universe.</li>
+<li>IV: the white hole (\(T &lt; -|X|\)): everything is thrown out.</li>
+</ul>
+<p>The <strong>negative-photograph operation</strong> is time reversal:</p>
+<p>\[\mathcal{N}:\ (T, X) \mapsto (-T, X),\]</p>
+<p>which turns region II into region IV. <strong>In this exact sense, a white hole is the negative of a black hole.</strong> This is where the theory's core image is strongest.</p>
+<p><strong>Caveat (Established):</strong> white holes are unstable. Anything falling toward one makes it collapse (Eardley 1974), and no white hole has been observed.</p>
+<h3>Two-sheet version: positive and negative matter (Proposal)</h3>
+<p>To let the negative act on what we see, give the universe two sheets: our photograph, with metric \(g^+\) and matter \(T^+\), and a negative, with \(g^-\) and \(T^-\). They are coupled so that like attracts like and opposites repel:</p>
+<p>\[G_{\mu\nu}[g^+] = \kappa\big(T^+_{\mu\nu} - \tilde T^-_{\mu\nu}\big), \qquad G_{\mu\nu}[g^-] = \kappa\big(T^-_{\mu\nu} - \tilde T^+_{\mu\nu}\big),\]</p>
+<p>where \(\kappa = 8\pi G/c^4\) and the tilde means the other sheet's matter as seen from this one. This is a simplified form of bimetric "Janus" models, which are contested.</p>
+<p>In everyday limits this gives:</p>
+<ul>
+<li>positive attracts positive;</li>
+<li>negative attracts negative;</li>
+<li>positive and negative repel.</li>
+</ul>
+<p>These are the theory's "push and pull from the positive and negative photos."</p>
+<h3>Equal and opposite, with negative mass (Established math)</h3>
+<p>Put a mass \(+m\) next to \(-m\) (Bondi 1957). The negative mass chases the positive one, and both speed up in the same direction with</p>
+<p>\[a = \frac{G m}{d^2},\]</p>
+<p>where \(d\) is the distance between them. Momentum and energy are still conserved:</p>
+<p>\[p = m v + (-m) v = 0, \qquad E_{\rm kin} = \tfrac12 m v^2 + \tfrac12(-m) v^2 = 0 .\]</p>
+<p>Newton's third law survives, but in a strange form: the pair runs away together without any fuel. This is the cleanest "action and opposite reaction" in a negative-image universe.</p>
+<h3>Dark energy: push in the photo, pull in the negative (Proposal, then a test against data)</h3>
+<p>The expansion of our sheet follows the Friedmann equations:</p>
+<p>\[H^2 = \frac{8\pi G}{3}\rho - \frac{kc^2}{a^2} + \frac{\Lambda c^2}{3}, \qquad \frac{\ddot a}{a} = -\frac{4\pi G}{3}\Big(\rho + \frac{3p}{c^2}\Big) + \frac{\Lambda c^2}{3}.\]</p>
+<p>Here \(a\) is the scale of the universe and \(\ddot a\) its acceleration. Suppose dark energy is really negative-sheet matter pushing on ours, so \(\Lambda = 0\) and \(\rho \to \rho^+ - \rho^-\). Then</p>
+<p>\[\frac{\ddot a}{a} = -\frac{4\pi G}{3}(\rho^+ - \rho^-).\]</p>
+<p>The universe speeds up when \(\rho^- &gt; \rho^+\). To match today's measured acceleration (deceleration parameter \(q_0 = \Omega_m/2 - \Omega_\Lambda = -0.535\)), we need</p>
+<p>\[\Omega_{\rm eff} = \frac{\rho^+ - \rho^-}{\rho_{\rm crit}} = 2q_0 = -1.07 .\]</p>
+<p>The first equation then forces the universe to be strongly curved:</p>
+<p>\[\Omega_k = 1 - \Omega_{\rm eff} = 2.07 .\]</p>
+<p><strong>Test result:</strong> Planck and BAO measure the universe to be flat: \(\Omega_k = 0.0007 \pm 0.0019\). <strong>The simplest negative-photograph cosmology misses by a factor of about 1,000.</strong></p>
+<p>To survive, the negative sector must behave like dark energy itself: pressure \(p^- \approx -\rho^- c^2\), with density staying constant as space grows. That gives a definite prediction for how dark energy changes over time, \(w(z)\), which DESI and Roman will measure. The dashboard's Echo map section shows DESI's sound-echo distances agreeing with standard cosmology to within 2%.</p>
+<h3>The "filter" that shows the negative: lensing (Established tool; the test is the Proposal)</h3>
+<p>A mass bends light by the angle \(\alpha = 4GM/(c^2 b)\), where \(b\) is how closely the light passes. A negative mass bends it the other way:</p>
+<p>\[\alpha_- = -\frac{4G|M|}{c^2 b}.\]</p>
+<p>Light spreads out instead of focusing, so background stars <strong>dim and then brighten</strong> in a pattern with no positive-mass equivalent.</p>
+<p>Lensing maps measure the convergence, the projected density in units of a critical density:</p>
+<p>\[\kappa = \frac{\Sigma}{\Sigma_{\rm cr}}, \qquad \Sigma_{\rm cr} = \frac{c^2 D_S}{4\pi G D_L D_{LS}},\]</p>
+<p>where the \(D\) are the distances to the lens, to the source, and between them. Positive mass gives \(\kappa &gt; 0\). A negative-mass region would give \(\kappa &lt; 0\) beyond what ordinary cosmic voids produce. <strong>That is the negative photograph, made measurable.</strong></p>
+<p>Searches so far:</p>
+<ul>
+<li>631 gamma-ray bursts from BATSE (Anchordoqui, Romero, Torres &amp; Andruchow 1999).</li>
+<li>About 50,000 SDSS quasars (Takahashi &amp; Asada 2013).</li>
+</ul>
+<p>Both found nothing. Roman's lensing map of about a billion galaxies, starting in 2027, is the next test.</p>
+<hr />
+<h2>4. Echoes: the faded stamp of every event</h2>
+<h3>Established stamp: gravitational-wave memory</h3>
+<p>A burst of gravitational waves leaves space permanently shifted, a real faded stamp (Christodoulou 1991; Thorne 1992). Here \(\vec N\) is the direction to us, \(\vec n'\) the direction each part of the burst travels, and \(r\) the distance:</p>
+<p>\[\Delta h^{TT}_{jk} = \frac{4G}{c^4 r}\int \frac{dE}{d\Omega'}\,\Big[\frac{n'_j n'_k}{1 - \vec n'\cdot\vec N}\Big]^{TT} d\Omega' .\]</p>
+<p>The energy that makes the stamp is the mass lost in the merger, \(E = (m_1 + m_2 - m_f)c^2\). The dashboard's Collisions section lists this for every merger. Memory has been predicted but not yet measured directly. Stacking many LIGO events, or the next generation of detectors, should reach it.</p>
+<h3>Proposed stamp: echoes from a bounce (Proposal, already tested)</h3>
+<p>If a black hole bounces back like a white hole, the ringdown \(h_{\rm RD}\) after a merger repeats, fainter each time, with reflection strength \(\gamma &lt; 1\) and first-echo amplitude \(A\):</p>
+<p>\[h(t) = h_{\rm RD}(t) + A\sum_{n\ge1}(-\gamma)^{n-1}\,h_{\rm RD}(t - n\,\Delta t),\]</p>
+<p>spaced by approximately</p>
+<p>\[\Delta t \approx \frac{4GM}{c^3}\Big(1 + \frac{1}{\sqrt{1-a^2}}\Big)\ln\frac{M}{M_{\rm Planck}},\]</p>
+<p>where \(M\) is the final mass and \(a\) its spin. This is the leading term of Abedi, Dykaar &amp; Afshordi's exact integral (their Eq. 2). For GW150914 (\(M = 67.8\) Suns, \(a = 0.68\)) it gives 0.289 s, about 2% below the paper's 0.296 s. The echo search allows 85–115% of the predicted spacing, so the difference doesn't matter there. For GW250114 the spacing is 0.294 s.</p>
+<p><strong>Test result:</strong> this project's echo search on seven of the loudest mergers found nothing. Every p-value was between 0.12 and 0.89, and combined they give 0.70. Fake echoes added at \(A = 0.10\) were caught (p = 0.001), so <strong>quick, strong echoes (\(A \gtrsim 0.1\)) are ruled out for these black holes.</strong></p>
+<p>Still allowed:</p>
+<ul>
+<li>weaker echoes;</li>
+<li>echoes with a different spacing or shape;</li>
+<li>slow bounces. Haggard and Rovelli's black-to-white-hole transition takes a time \(\tau \propto M^2\) in Planck units, which for stellar black holes is far longer than the age of the universe.</li>
+</ul>
+<h3>Echoes we already use to map the universe (Established)</h3>
+<p>These cover radar, light echoes, black-hole echoes and the Big Bang's sound:</p>
+<p>\[d = \frac{c\,t_{\rm round\ trip}}{2}, \qquad R_{\rm gas} = c\,\tau, \qquad M_{\rm BH} \approx f\,\frac{v^2 R_{\rm gas}}{G}, \qquad D_M = \frac{D_M}{r_d}\times r_d .\]</p>
+<p>Here \(\tau\) is the delay before the gas around a black hole lights up, \(v\) its speed and \(f\) a geometry factor. \(D_M\) is a distance measured with the Big Bang's sound ripple, whose size is \(r_d\). All four are on the dashboard's Echo map section.</p>
+<hr />
+<h2>5. Scorecard</h2>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Math</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4D grid carries gravity</td>
+<td>Einstein's equations and geodesics</td>
+<td>Established</td>
+</tr>
+<tr>
+<td>Push or pull depends on perspective</td>
+<td>\(\vec a' = R\vec a\); separation agreed by all</td>
+<td>Established (Einstein's covariance)</td>
+</tr>
+<tr>
+<td>Shape and spin steer the pull</td>
+<td>Multipoles \(J_n\); frame dragging \(\Omega_{\rm LT}\)</td>
+<td>Established</td>
+</tr>
+<tr>
+<td>White hole = negative of black hole</td>
+<td>Time reversal \((T,X)\to(-T,X)\) in Kruskal coordinates</td>
+<td>Established math; never observed, unstable</td>
+</tr>
+<tr>
+<td>Positive and negative sheets push and pull</td>
+<td>Two-sheet field equations</td>
+<td>Proposal</td>
+</tr>
+<tr>
+<td>Action and reaction with negative mass</td>
+<td>Bondi runaway, momentum conserved</td>
+<td>Established math; no negative mass found</td>
+</tr>
+<tr>
+<td>Negative sheet causes dark energy</td>
+<td>\(\ddot a/a = -\tfrac{4\pi G}{3}(\rho^+ - \rho^-)\)</td>
+<td>Simplest form <strong>ruled out</strong> (needs \(\Omega_k \approx 2\); measured about 0)</td>
+</tr>
+<tr>
+<td>Negative mass seen through lensing</td>
+<td>\(\alpha_- &lt; 0\), \(\kappa &lt; 0\)</td>
+<td>Test: searches so far found none; Roman next</td>
+</tr>
+<tr>
+<td>Every event leaves a stamp</td>
+<td>Gravitational-wave memory \(\Delta h\)</td>
+<td>Established prediction, not yet measured</td>
+</tr>
+<tr>
+<td>Black holes echo</td>
+<td>Echo train with spacing \(\Delta t\)</td>
+<td>Test: strong echoes (\(A \gtrsim 0.1\)) ruled out by this project</td>
+</tr>
+</tbody>
+</table>
+<h2>6. What would make this a new theory</h2>
+<ol>
+<li><strong>Choose the negative sector's equation of state, \(w^-\).</strong> It has to keep the universe flat and still produce the measured acceleration. Then predict \(w(z)\) and compare it with DESI.</li>
+<li><strong>Predict a negative-lensing rate:</strong> how many negative-\(\kappa\) spots Roman should see per square degree.</li>
+<li><strong>Predict an echo amplitude \(A\) and a bounce time for a given mass.</strong> Anything below 0.1, or slower than these searches cover, is still allowed.</li>
+</ol>
+<p>Each of these gives a number the data can confirm or rule out, which is what turns an idea into a theory.</p>
+<h2>References</h2>
+<p>Each reference was checked on 2026-12-10 against Crossref or arXiv (title, journal, volume and page). The specific numbers and formulas quoted from Planck, Abedi et al., Haggard &amp; Rovelli, Takahashi &amp; Asada, Anchordoqui et al. and the memory formula (as restated in Favata 2010, arXiv:1003.3486) were checked against the papers' text.</p>
+<ul>
+<li>Abedi, Dykaar &amp; Afshordi 2017, Phys. Rev. D 96, 082004: echo delay.</li>
+<li>Bondi 1957, Rev. Mod. Phys. 29, 423: negative mass.</li>
+<li>Christodoulou 1991, Phys. Rev. Lett. 67, 1486; Thorne 1992, Phys. Rev. D 45, 520: gravitational-wave memory.</li>
+<li>DESI Collaboration 2025, arXiv:2503.14738: DR2 BAO.</li>
+<li>Eardley 1974, Phys. Rev. Lett. 33, 442: white-hole instability.</li>
+<li>Haggard &amp; Rovelli 2015, Phys. Rev. D 92, 104020: black-to-white-hole transition.</li>
+<li>Petit &amp; d'Agostini 2014, Astrophys. Space Sci. 354, 611: Janus bimetric model.</li>
+<li>Planck Collaboration 2020, A&amp;A 641, A6: cosmological parameters.</li>
+<li>Takahashi &amp; Asada 2013, ApJ 768, L16 (arXiv:1303.1301): no negative-mass or wormhole lensing among about 50,000 SDSS quasars.</li>
+<li>Anchordoqui, Romero, Torres &amp; Andruchow 1999, "In search for natural wormholes", arXiv:astro-ph/9904399: 631 BATSE gamma-ray bursts.</li>
+</ul><p class="note">Source: <a href="https://github.com/shymanz/NASA-1/blob/main/docs/theory_math.md">docs/theory_math.md</a></p>
+<footer>Open data and code under the MIT License · <a href="https://github.com/shymanz/NASA-1">github.com/shymanz/NASA-1</a> · built 2026-12-10 from census data pulled 2026-12-10</footer>
+</main></body></html>

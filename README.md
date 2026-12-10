@@ -67,6 +67,15 @@ Every census run also writes `echo_map.csv` and `bao_echo.csv`: everything whose
 
 [docs/theory_math.md](docs/theory_math.md) writes out the math behind this project's theory: black holes as the photograph, white holes as the negative, echoes as the proof an event happened, and a 4-dimensional grid for gravity. Each idea is marked as established physics, a proposal, or tested against data, and every reference was checked against Crossref, arXiv or the paper itself.
 
+## Public website
+
+The research is published at **https://shymanz.github.io/NASA-1/**: the findings with figures, the Inverse Theory paper and its math with rendered equations, the interactive spacetime grid, and every dataset as a download. GitHub Pages serves the `docs/` folder on `main`. To refresh it after a new census run:
+
+```
+venv/bin/pip install matplotlib markdown
+venv/bin/python NASA/build_site.py
+```
+
 ## Coming next
 
 - Gravity by shape and spin: a lopsided body and a spinning black hole on the gravity map, with pull arrows that bend away from the center.

@@ -1,0 +1,11 @@
+spectral_class,label,host_stars
+O,O (hottest),3
+B,B,15
+A,A,32
+F,F,853
+G,G (Sun-like),2068
+K,K,1172
+M,M (red dwarf),454
+LTY,Brown dwarf,6
+D,White dwarf,3
+?,Unclassified,262
