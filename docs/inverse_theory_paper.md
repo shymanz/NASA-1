@@ -181,6 +181,18 @@ Dark matter therefore has positive mass. It does, however, match the theory's or
 
 In this version, the only new claim is that dark energy is the negative sheet, which requires the dark-energy-like behavior described in Section 3.6 and is tested by prediction 1 in Section 6.
 
+*CERN's searches for the dark-matter particle.* CERN experiments have searched for what dark matter is made of, using every route except gravity:
+
+| Experiment | What it looks for | Result |
+|---|---|---|
+| ATLAS (LHC) | Dark-matter particles produced in 13 TeV collisions, seen as one energetic jet and missing momentum | No excess over the Standard Model in 139 fb⁻¹ of data (ATLAS Collaboration 2021) |
+| NA64 (SPS) | Light dark matter produced through a "dark photon", seen as missing energy in a beam dump | No signal in the 2016–2022 data; the most sensitive limits on dark-photon couplings in its mass range (Andreev et al. 2023) |
+| FASER (LHC) | Dark photons decaying to an electron and positron far from the collision point | No events, in a search with almost no background; world-leading limits (FASER Collaboration 2024) |
+| CAST | Axions, a dark-matter candidate, produced in the Sun | No signal; axion–photon coupling below $0.66 \times 10^{-10}\ \text{GeV}^{-1}$ for axion masses up to about 0.02 eV (CAST Collaboration 2017) |
+| AMS-02 (International Space Station) | Positrons that dark-matter annihilation could produce | An excess above 25 GeV with a sharp drop above about 284 GeV, from either dark-matter annihilation or other astrophysical sources; not yet resolved (Aguilar et al. 2019) |
+
+These searches neither support nor contradict the theory directly, because the theory uses only dark matter's gravity, not its particle identity. They do strengthen one point: despite decades of searching, dark matter has been detected only through gravity. That is what this section's picture predicts: detail invisible in the photograph and revealed only through gravity's filter. A confirmed particle detection would not change dark matter's role here, since its mass would still be positive.
+
 *A riskier alternative.* Farnes (2018) proposed that a single negative-mass fluid explains both dark matter and dark energy. Socas-Navarro (2019) showed that the model predicts the wrong shape and density for galaxy halos and that its runaway effect would send galaxies moving at nearly the speed of light. This paper therefore keeps dark matter as positive mass.
 
 ---
@@ -250,16 +262,21 @@ Each prediction yields a number that data can confirm or rule out. That is what 
 ## References
 
 - Abedi, J., Dykaar, H. & Afshordi, N. 2017, *Phys. Rev. D* 96, 082004.
+- Aguilar, M., et al. (AMS Collaboration) 2019, *Phys. Rev. Lett.* 122, 041102.
 - Ahmadi, M., et al. (ALPHA Collaboration) 2018, *Nature* 557, 71.
-- Anderson, E. K., et al. (ALPHA-g Collaboration) 2023, *Nature* 621, 716.
 - Anchordoqui, L. A., Romero, G. E., Torres, D. F. & Andruchow, I. 1999, "In search for natural wormholes", arXiv:astro-ph/9904399.
+- Anderson, E. K., et al. (ALPHA-g Collaboration) 2023, *Nature* 621, 716.
+- Andreev, Yu. M., et al. (NA64 Collaboration) 2023, *Phys. Rev. Lett.* 131, 161801.
+- ATLAS Collaboration 2021, *Phys. Rev. D* 103, 112006.
 - Bondi, H. 1957, *Rev. Mod. Phys.* 29, 423.
+- CAST Collaboration 2017, *Nature Physics* 13, 584.
 - Christodoulou, D. 1991, *Phys. Rev. Lett.* 67, 1486.
 - Clowe, D., et al. 2006, *ApJ* 648, L109.
 - CMS Collaboration 2018, *J. High Energy Phys.* 11, 042.
 - DESI Collaboration 2025, arXiv:2503.14738.
 - Eardley, D. M. 1974, *Phys. Rev. Lett.* 33, 442.
 - Farnes, J. S. 2018, *A&A* 620, A92.
+- FASER Collaboration 2024, *Phys. Lett. B* 848, 138378.
 - Favata, M. 2010, arXiv:1003.3486.
 - Haggard, H. M. & Rovelli, C. 2015, *Phys. Rev. D* 92, 104020.
 - LHCb Collaboration 2025, *Nature* 643, 1223.
