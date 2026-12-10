@@ -1,7 +1,9 @@
 # The Inverse Theory: Black Holes, White Holes, Echoes and Gravity as a Photograph and Its Negative
 
 **Author:** ShyAnn Desilets
+
 **Date:** December 2026
+
 **Companion files:** [theory_math.md](theory_math.md) (full derivations); the project dashboard (Collisions, Echo map and echo-search sections)
 
 ---
@@ -76,7 +78,7 @@ What we call the pull of gravity is the $\Gamma$ term, the shape of the grid. No
 
 ### 3.2 Perspective (Established)
 
-In the weak-field limit, the acceleration toward a mass $M$ is $\vec a = -GM\hat r/r^2$. An observer hanging upside down uses axes flipped by the rotation $R = \mathrm{diag}(1,-1,1)$ and measures $\vec a\,' = R\,\vec a$. The floor observer records $(0,-g,0)$, a pull toward them; the ceiling observer records $(0,+g,0)$, which looks like a push away. Both are correct.
+In the weak-field limit, the acceleration toward a mass $M$ is $\vec a = -GM\hat r/r^2$. An observer hanging upside down uses axes flipped by the rotation $R = \mathrm{diag}(1,-1,1)$ and measures $\vec a^{\,\prime} = R\,\vec a$. The floor observer records $(0,-g,0)$, a pull toward them; the ceiling observer records $(0,+g,0)$, which looks like a push away. Both are correct.
 
 What every observer must agree on is that the ball and the Earth approach each other, $d^2s/dt^2 < 0$. In general relativity this agreement is the geodesic-deviation equation:
 
@@ -146,7 +148,7 @@ Light diverges instead of focusing, so a background star first dims and then bri
 
 **Gravitational-wave memory (Established prediction).** A burst of gravitational waves permanently displaces the spacetime it passes through (Christodoulou 1991; Thorne 1992):
 
-$$\Delta h^{TT}_{jk} = \frac{4G}{c^4 r}\int \frac{dE}{d\Omega'}\left[\frac{n'_j n'_k}{1 - \vec n\,'\cdot\vec N}\right]^{TT} d\Omega' .$$
+$$\Delta h^{TT}_{jk} = \frac{4G}{c^4 r}\int \frac{dE}{d\Omega'}\left[\frac{n'_j n'_k}{1 - \vec n^{\,\prime}\cdot\vec N}\right]^{TT} d\Omega' .$$
 
 The energy that creates this stamp is the mass lost in the merger, $E = (m_1 + m_2 - m_f)c^2$. Memory is the most direct counterpart of the theory's "faded stamp". It has been predicted but not yet measured.
 
