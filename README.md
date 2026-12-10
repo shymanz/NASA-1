@@ -26,6 +26,26 @@ Some scripts call api.nasa.gov. Keep your key private:
 - NASA JPL Horizons
 - arXiv
 
+## Black-hole echo search
+
+`NASA/gw_echoes.py` tests one idea about what is inside black holes. If a black hole bounced waves back instead of swallowing them (as black-to-white-hole models suggest), every merger would be followed by fainter copies of its signal, spaced by a delay set by the final mass and spin (Abedi, Dykaar & Afshordi 2017). Standard general relativity predicts no echoes.
+
+The search reads LIGO Hanford and Livingston strain data from GWOSC for seven of the loudest black-hole mergers. It uses the merger itself as a template, adds up the correlation at the first five predicted echo times, and compares that score with the same search run at hundreds of quiet times in the same data. The p-value is the share of quiet times that score as high. Only the parts of each data file that are needed are downloaded.
+
+```
+pip install numpy scipy h5py
+python NASA/space_census.py --echoes
+```
+
+The results go to `echoes.csv` and `echo_trace.csv`. In a test with fake echoes added to GW250114, the search caught echoes at 10% of the merger's strength (p = 0.001) but not at 3%. This is a simple, open search, not the full analysis LIGO teams run, so a low p-value would be a reason to look closer, not a discovery.
+
+## Coming next
+
+- Gravity by shape and spin: a lopsided body and a spinning black hole on the gravity map, with pull arrows that bend away from the center.
+- Photo and negative: the Bullet Cluster in visible light, X-rays and its gravitational-lensing mass map, side by side.
+- White-hole flash check: test the CHIME fast-radio-burst catalog against the Barrau–Rovelli prediction.
+- Roman Space Telescope catalogs, when they become public in 2027.
+
 ## License and citation
 
 The code is released under the [MIT License](LICENSE): anyone may use, change and share it, keeping the copyright notice. To cite it, use GitHub's "Cite this repository" button, which reads [CITATION.cff](CITATION.cff).
