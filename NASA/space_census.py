@@ -655,7 +655,7 @@ def fetch_wormholes(out):
 
 # ----------------------------------------------------------------------------
 
-def run_census(out="space_census_data", skip_wormholes=False):
+def run_census(out="space_census_data", skip_wormholes=False, echoes=False):
     """Pull every catalog into CSVs in `out` and return the summary."""
     os.makedirs(out, exist_ok=True)
     now = datetime.now(timezone.utc)
@@ -670,6 +670,12 @@ def run_census(out="space_census_data", skip_wormholes=False):
     summary.update(fetch_collisions(out))
     if not skip_wormholes:
         summary.update(fetch_wormholes(out))
+    if echoes:
+        print("Searching LIGO data for black-hole echoes (a few minutes)...")
+        from gw_echoes import fetch_echoes
+        rows = fetch_echoes(out)
+        summary["echo_events"] = len(rows)
+        summary["echo_min_p"] = min((r["p_value"] for r in rows), default=None)
 
     with open(f"{out}/summary.json", "w") as f:
         json.dump(summary, f, indent=2)
@@ -687,6 +693,8 @@ def run_census(out="space_census_data", skip_wormholes=False):
     print(f"Edge of the observable universe: {summary['universe_edge_gly']} billion light-years away today")
     if "wormhole_papers" in summary:
         print(f"Wormhole papers on arXiv: {summary['wormhole_papers']:,} (confirmed wormholes: 0)")
+    if summary.get("echo_events"):
+        print(f"Echo search:              {summary['echo_events']} mergers, lowest p-value {summary['echo_min_p']}")
     print(f"\nCSVs saved in {os.path.abspath(out)}")
     return summary
 
@@ -695,8 +703,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", default="space_census_data", help="output folder (default: space_census_data)")
     ap.add_argument("--skip-wormholes", action="store_true", help="skip the slower arXiv wormhole pull")
+    ap.add_argument("--echoes", action="store_true",
+                    help="also search LIGO strain data for black-hole echoes (needs numpy, scipy, h5py)")
     args = ap.parse_args()
-    run_census(args.out, args.skip_wormholes)
+    run_census(args.out, args.skip_wormholes, args.echoes)
 
 
 if __name__ == "__main__":
