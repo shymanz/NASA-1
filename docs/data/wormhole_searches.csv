@@ -1,0 +1,12 @@
+arxiv_id,year,target,data,nasa_data,kind,outcome,url
+astro-ph/9904399,1999,Gamma-ray bursts,631 burst light curves from BATSE on NASA's Compton Gamma Ray Observatory,yes,Search with real data,No wormhole microlensing seen; result limits how many could exist,https://arxiv.org/abs/astro-ph/9904399
+1007.3620,2010,Soft gamma repeaters,Known repeating gamma-ray sources,,Search with real data,Known repeaters ruled out as wormhole candidates,https://arxiv.org/abs/1007.3620
+1303.1301,2013,Distant quasars,"About 50,000 quasars in the SDSS Quasar Lens Search",,Search with real data,No wormhole-lensed quasars; first upper limit on how common they are,https://arxiv.org/abs/1303.1301
+1304.5691,2013,Sgr A* and nearby galaxy centers,Proposed test for radio imaging (later the Event Horizon Telescope),,Proposed test,Black holes and wormholes should cast clearly different shadows,https://arxiv.org/abs/1304.5691
+1603.07448,2016,Bright active galaxies,Simulated Suzaku X-ray spectra (JAXA with NASA),yes,Proposed test,X-ray missions of the time could not tell the two apart,https://arxiv.org/abs/1603.07448
+1912.03868,2019,Core of galaxy MCG-6-30-15,XMM-Newton and NASA NuSTAR X-ray spectra,yes,Search with real data,Black hole and wormhole models fit equally well: undecided,https://arxiv.org/abs/1912.03868
+2007.12184,2020,Black hole in a triple star system,Published orbits of its two companion stars,,Search with real data,"No pull from ""the other side"" detected; tightest limit so far",https://arxiv.org/abs/2007.12184
+2008.09411,2020,Active galactic nuclei,Predicted gamma-ray spectrum,,Proposed test,Colliding inflows inside a wormhole would give a distinctive gamma-ray signal,https://arxiv.org/abs/2008.09411
+2402.16460,2024,Magnetized accreting wormholes,Predicted spectral lines and polarization,,Proposed test,Bright but unpolarized cyclotron lines would be a wormhole signature,https://arxiv.org/abs/2402.16460
+2602.01615,2026,"GW231123, the heaviest merger above",LIGO-Virgo-KAGRA gravitational-wave data,,Search with real data,Echo model scored slightly higher but not robustly: no evidence for a wormhole,https://arxiv.org/abs/2602.01615
+2604.01752,2026,Quiet binary stars and the Galactic center,Simulated star orbits,,Proposed test,Estimates how a hidden mass behind a wormhole would tug a companion star,https://arxiv.org/abs/2604.01752

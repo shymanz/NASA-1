@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Space Census: planets, stars and black holes</title>
+<meta name="description" content="Open data and code: exoplanets, black holes, gravitational-wave mergers, an echo search and the Inverse Theory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<header class="nav"><b>Open Space Census</b><a href="index.html" aria-current=page>Home</a><a href="spacetime_grid.html">Spacetime grid</a><a href="paper.html">Paper</a><a href="theory.html">Math</a><a href="data.html">Data</a><a href="https://github.com/shymanz/NASA-1">Code</a></header>
+<main>
+
+<h1>Planets, stars and black holes: an open space census</h1>
+<p class="lede">An open project that pulls public data from NASA, ESA, LIGO–Virgo–KAGRA, SDSS and DESI into one census. It maps everything documented from the Moon to the edge of the observable universe, searches LIGO data for black-hole echoes, and tests a new idea about gravity, the Inverse Theory, against the evidence. All data and code are free to use.</p>
+<div class="kpis">
+<div class="kpi"><b>6,476</b><span>confirmed exoplanets around 4,868 stars</span></div>
+<div class="kpi"><b>285</b><span>black-hole mergers heard by gravitational waves</span></div>
+<div class="kpi"><b>1,576 ly</b><span>to the nearest black hole, Gaia BH1</span></div>
+<div class="kpi"><b>46.3</b><span>billion light-years to the edge of the observable universe</span></div>
+<div class="kpi"><b>7 / 0</b><span>mergers searched for echoes / echoes found</span></div>
+<div class="kpi"><b>2,412</b><span>wormhole papers on arXiv; confirmed wormholes: 0</span></div>
+</div>
+
+<div class="cards">
+<a class="card" style="--c:#a9c4ff" href="spacetime_grid.html"><b>Spacetime grid</b><span>Interactive 3D model: matter, dark matter, dark energy, light, waves and time on one bending grid.</span></a>
+<a class="card" style="--c:#ff5d7a" href="paper.html"><b>The Inverse Theory</b><span>Black holes as the photograph, white holes as the negative, echoes as the proof. The full paper.</span></a>
+<a class="card" style="--c:#9a7bff" href="theory.html"><b>The math</b><span>Every idea in standard equations, marked established, proposal or tested.</span></a>
+<a class="card" style="--c:#3fe0c5" href="data.html"><b>Data</b><span>All 24 census files as CSV and JSON, with sources.</span></a>
+<a class="card" style="--c:#ffc861" href="https://claude.ai/artifact/4RQ8We1skovDB19a98vYqR"><b>Live dashboard</b><span>Animated maps, lens lab and echo hunt. Hosted on claude.ai and may ask you to sign in.</span></a>
+<a class="card" style="--c:#ffa36b" href="https://github.com/shymanz/NASA-1/releases/latest"><b>Desktop app</b><span>Download the Space Census app for macOS, Windows or Linux and refresh the data yourself.</span></a>
+</div>
+
+<h2>What we found</h2>
+
+<h3>Planets around other stars</h3>
+<p>The NASA Exoplanet Archive lists 6,476 confirmed planets around 4,868 stars, 386 of them confirmed in 2026.</p>
+<figure><img src="figures/exoplanets_by_year.png" alt="Bar chart of exoplanets confirmed each year since 1992, peaking in 2016 with the Kepler releases." loading="lazy"><figcaption>Exoplanets confirmed each year. The 2014 and 2016 peaks are NASA's Kepler releases.</figcaption></figure>
+
+<h3>Everything documented, on one map</h3>
+<p>5,157 objects at their true light-travel distance, from the planets to the farthest merger, GW190814_192009, whose waves traveled 8.7 billion years.</p>
+<figure><img src="figures/light_map.png" alt="Polar light map with Earth at the center, distance on a log scale: the solar system, thousands of stars with planets, black holes in the Milky Way and mergers billions of light-years away." loading="lazy"><figcaption>Light map: Earth at the center, each ring ten times farther. Direction is galactic longitude where known.</figcaption></figure>
+
+<h3>Colliding black holes</h3>
+<p>Gravitational-wave detectors have heard 285 black-hole mergers. The heaviest, GW231123_135430, made a 222-Sun black hole and turned about 16 Suns of mass into gravitational waves.</p>
+<figure><img src="figures/mergers_mass_distance.png" alt="Scatter plot of gravitational-wave mergers: total mass against distance today. Black-hole pairs reach 12.6 billion light-years; every merger involving a neutron star is within 2.6 billion." loading="lazy"><figcaption>Every merger by total mass and distance today, after the expansion of space.</figcaption></figure>
+
+<h3>Do black holes echo?</h3>
+<p>If a black hole bounced back like a white hole, every merger would be followed by fainter copies of its signal. We searched the public LIGO data for seven of the loudest mergers and found no echoes. Fake echoes at 10% of the merger's strength were caught, so strong, prompt echoes are ruled out for these black holes.</p>
+<figure><img src="figures/echo_trace.png" alt="Line chart of the echo search after GW250114_082203: the data&#x27;s match with the merger shape stays at noise level, with no peaks at the predicted echo times." loading="lazy"><figcaption>After the loudest merger, GW250114, the match stays at noise level. Dashed lines mark where echoes should land.</figcaption></figure>
+<figure><img src="figures/echo_pvalues.png" alt="Bar chart of echo-search p-values for seven mergers, all between 0.12 and 0.89, far above the 0.01 an echo would need." loading="lazy"><figcaption>Echo-search p-values for all seven mergers. An echo would need p below 0.01.</figcaption></figure>
+
+<h3>Measuring the universe by echoes</h3>
+<p>DESI uses the Big Bang's frozen sound ripple as a ruler. Its seven distances, out to 18.7 billion light-years, agree with the Planck model to within 1.8%.</p>
+<figure><img src="figures/desi_sound_echo.png" alt="Chart of DESI&#x27;s seven sound-echo distances lying on the Planck model curve, within 2%, out to 18.7 billion light-years." loading="lazy"><figcaption>DESI DR2 sound-echo distances (points) against the Planck 2018 model (line).</figcaption></figure>
+
+<h2>Rebuild everything yourself</h2>
+<pre><code>git clone https://github.com/shymanz/NASA-1.git
+cd NASA-1
+python3 -m venv venv
+venv/bin/pip install -r requirements.txt numpy scipy h5py matplotlib markdown
+venv/bin/python NASA/space_census.py --echoes
+venv/bin/python NASA/build_site.py</code></pre>
+<p class="note">Data: NASA Exoplanet Archive, NASA HEASARC, ESA Gaia DR3, GWOSC (LIGO, Virgo, KAGRA), NASA JPL Horizons, arXiv, SDSS reverberation mapping (Grier et al. 2017), DESI DR2 (2025). Cite the project with the repository's CITATION.cff.</p>
+<footer>Open data and code under the MIT License · <a href="https://github.com/shymanz/NASA-1">github.com/shymanz/NASA-1</a> · built 2026-12-10 from census data pulled 2026-12-10</footer>
+</main></body></html>

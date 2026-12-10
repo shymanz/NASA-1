@@ -1,0 +1,13 @@
+black_hole,mass_suns,object,horizon_km,tidal_radius_km,outcome
+Gaia BH1,9.62,Earth,28.41,9.391e+05,Torn apart before reaching the horizon
+Gaia BH1,9.62,The Sun,28.41,1.48e+06,Torn apart before reaching the horizon
+Gaia BH1,9.62,A neutron star,28.41,22.81,Swallowed whole
+Gaia BH3,33,Earth,97.45,1.416e+06,Torn apart before reaching the horizon
+Gaia BH3,33,The Sun,97.45,2.231e+06,Torn apart before reaching the horizon
+Gaia BH3,33,A neutron star,97.45,34.41,Swallowed whole
+GW231123 remnant,222,Earth,655.6,2.674e+06,Torn apart before reaching the horizon
+GW231123 remnant,222,The Sun,655.6,4.212e+06,Torn apart before reaching the horizon
+GW231123 remnant,222,A neutron star,655.6,64.95,Swallowed whole
+Sgr A*,4300000.0,Earth,1.27e+07,7.18e+07,Torn apart before reaching the horizon
+Sgr A*,4300000.0,The Sun,1.27e+07,1.131e+08,Torn apart before reaching the horizon
+Sgr A*,4300000.0,A neutron star,1.27e+07,1744,Swallowed whole

@@ -1,0 +1,236 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spacetime Grid</title>
+<meta name="claude:search" content="An animated 3D model of a four-dimensional spacetime grid that bends under mass. Toggle matter, dark matter, dark energy, light, gravitational-wave energy and clock rates to see how each shapes the grid, with a rotation curve and the cosmic energy budget. Resembles a rubber-sheet gravity well, a general relativity explainer, or a planetarium simulation.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, a night-sky planetarium explainer
+   IDEA the repo's "Tron grid": spacetime as a sheet that mass bends, with a negative sheet beneath
+   PICTURE a live 3D grid: a galaxy well, a dark-matter halo, a merging black-hole pair, bending light, expanding space
+   COLOUR deep space #04060d, grid ice #a9c4ff, matter gold #ffc861, dark matter violet #9a7bff, dark energy rose #ff5d7a, waves teal #3fe0c5
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT laptop: title row, full-width scene with chips over its foot; phone: title, scene, chips, then cards */
+:root{color-scheme:dark;--bg:#04060d;--ink:#e9eefc;--mut:#9aa6c4;--line:#1c2540;--panel:#0b1020;--grid:#a9c4ff;--mat:#ffc861;--dm:#9a7bff;--de:#ff5d7a;--lt:#ffffff;--gw:#3fe0c5}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,50px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+h2{font:700 26px/1.1 "Space Grotesk",sans-serif;letter-spacing:-.01em;margin:0 0 14px}
+h3{font:700 19px/1.2 "Space Grotesk",sans-serif;margin:0 0 6px}
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;padding-bottom:16px}
+.lede{color:var(--mut);max-width:56ch;margin:8px 0 0}
+.read{display:grid;grid-template-columns:repeat(3,auto);gap:4px 22px;font-variant-numeric:tabular-nums}
+.read b{display:block;font:700 22px/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.read span{color:var(--mut);font-size:13px}
+.stage{position:relative;height:min(72svh,720px);min-height:420px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#0c1430,#04060d 70%)}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
+.chips{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.chip{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #2a3558;background:#0b1020d9;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);opacity:.25}
+.chip[aria-pressed=true]{border-color:var(--c)}
+.chip[aria-pressed=true] i{opacity:1;box-shadow:0 0 8px var(--c)}
+.chip:hover{background:#151d36}
+.chip:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.rc{position:absolute;right:12px;top:12px;width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0b1020d9;font-size:13px;color:var(--mut)}
+.rc svg{display:block;width:100%;height:96px}
+.hint{position:absolute;left:14px;top:12px;font-size:13px;color:var(--mut)}
+.budget{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:6px 0 8px}
+.budget div{display:flex;align-items:center;padding-left:10px;color:#04060d;font:700 14px Inter,sans-serif;white-space:nowrap;overflow:hidden}
+.blegend{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--mut);font-size:14px}
+.blegend b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:22px}
+.card{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--panel)}
+.card p{margin:0 0 10px;color:#c9d2ea}
+.eq{font:15px/1.5 "Space Grotesk",monospace;color:var(--ink);background:#060a17;border-radius:6px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+.st{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:#ffffff14}
+.st.ok{color:#7ee3a6}.st.pr{color:#ffd27a}.st.no{color:#ff8b9e}
+.foot{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:14px;margin-top:26px}
+.foot code{color:var(--ink)}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+@media(max-width:600px){.stage{height:62svh;min-height:380px}.rc{display:none}.chips{position:static;padding:10px 0 0}.stagewrap .chips{pointer-events:auto}.read b{font-size:18px}}
+</style>
+
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Everything on one bending grid</h1>
+      <p class="lede">Three space axes plus time. Matter and dark matter sink the grid, light and gravitational waves travel across it, clocks slow in its wells, and dark energy stretches it apart. Drag to orbit, scroll or pinch to zoom.</p>
+    </div>
+    <div class="read" aria-live="polite">
+      <div><b id="rT">0.0</b><span>time t (sim)</span></div>
+      <div><b id="rA">1.00</b><span>scale factor a</span></div>
+      <div><b id="rC">1.000</b><span>clock rate at core</span></div>
+    </div>
+  </div>
+  <div class="stagewrap">
+    <div class="stage" id="stage">
+      <div class="load" id="load">Loading the grid…</div>
+      <div class="hint">Not to scale</div>
+      <div class="rc"><div>Star speed vs distance</div><svg id="rcv" viewBox="0 0 200 96" preserveAspectRatio="none"></svg><div id="rcl">With dark matter: flat curve</div></div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2>What the universe is made of</h2>
+  <div class="budget" role="img" aria-label="Dark energy 68.5 percent, dark matter 26.5 percent, ordinary matter 4.9 percent">
+    <div style="flex:68.5;background:var(--de)">Dark energy 68.5%</div>
+    <div style="flex:26.5;background:var(--dm)">Dark matter 26.5%</div>
+    <div style="flex:4.9;background:var(--mat)" title="Ordinary matter 4.9%">4.9%</div>
+  </div>
+  <div class="blegend"><span><b>Ordinary matter 4.9%</b>: every star, planet and gas cloud</span><span>Planck 2018 (A&amp;A 641, A6); radiation is under 0.01%</span></div>
+
+  <div class="cards">
+    <div class="card" style="--c:var(--grid)"><h3>The grid and gravity</h3><p>Spacetime is a 4D grid, coordinates (ct, x, y, z). Mass and energy bend it; nothing pulls. Objects follow the straightest path through the bend.</p><div class="eq">G<sub>μν</sub> + Λg<sub>μν</sub> = (8πG/c⁴) T<sub>μν</sub></div><span class="st ok">Established</span></div>
+    <div class="card" style="--c:var(--mat)"><h3>Matter: the photograph</h3><p>Visible matter is the photograph. The census counts 6,476 planets around 4,868 stars; the nearest black hole, Gaia BH1, is 1,576 light-years away.</p><div class="eq">Φ = −GM/r,&nbsp; a = −GM/r² r̂</div><span class="st ok">Established</span></div>
+    <div class="card" style="--c:var(--dm)"><h3>Dark matter: hidden detail</h3><p>Invisible in light, seen through gravity. It deepens the well, so outer stars keep their speed (the flat curve top right). It outweighs ordinary matter about 5 to 1.</p><div class="eq">Ω<sub>c</sub>h² = 0.120 &nbsp;vs&nbsp; Ω<sub>b</sub>h² = 0.0224</div><span class="st ok">Established evidence</span></div>
+    <div class="card" style="--c:var(--de)"><h3>Dark energy: the negative sheet</h3><p>The rose sheet below is the theory's negative: a push in our view. The simplest form needs curvature Ω<sub>k</sub> = 2.07; Planck and BAO measure 0.0007 ± 0.0019. It survives only if it acts like Λ (p⁻ ≈ −ρ⁻c²).</p><div class="eq">ä/a = −(4πG/3)(ρ⁺ − ρ⁻)</div><span class="st pr">Proposal; simplest form ruled out</span></div>
+    <div class="card" style="--c:var(--lt)"><h3>Light</h3><p>Light follows the bend too, twice as strongly as a slow mass would. Negative mass would bend it outward, giving κ &lt; 0; searches of 631 bursts and about 50,000 quasars found none.</p><div class="eq">α = 4GM/(c²b)</div><span class="st ok">Established</span></div>
+    <div class="card" style="--c:var(--gw)"><h3>Energy: ripples in the grid</h3><p>GW231123: 137 + 101 Suns merged into 222. About 16 Suns of mass left as gravitational waves. This project's echo search found no strong echoes (A ≳ 0.1 ruled out; p = 0.12 to 0.89).</p><div class="eq">E = (m₁ + m₂ − m<sub>f</sub>)c²</div><span class="st ok">Established</span></div>
+    <div class="card" style="--c:#ffa36b"><h3>Time, the fourth axis</h3><p>The grid bends time as well as space: clocks deep in a well tick slower. With Clocks on, slow regions glow amber. This is why GPS satellites correct their clocks.</p><div class="eq">dτ = dt √(1 − 2GM/(rc²))</div><span class="st ok">Established</span></div>
+  </div>
+  <p class="foot">Built from this repository: <code>docs/theory_math.md</code>, <code>docs/inverse_theory_paper.md</code> (section 3.9) and <code>space_census_data/</code> (summary.json, gw_mergers.csv). Shapes and speeds are illustrative; the numbers in the cards are measured.</p>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const stage=document.getElementById('stage');
+const L={matter:true,dm:true,de:true,light:true,gw:true,clock:false};
+const CH=[['matter','Matter','--mat'],['dm','Dark matter','--dm'],['de','Dark energy','--de'],['light','Light','--lt'],['gw','Energy waves','--gw'],['clock','Clocks (time)','#ffa36b']];
+const chips=document.getElementById('chips');
+chips.innerHTML=CH.map(([k,n,c])=>`<button class="chip" data-k="${k}" aria-pressed="${L[k]}" style="--c:${c.startsWith('#')?c:'var('+c+')'}"><i></i>${n}</button>`).join('')+'<button class="chip" id="pp" aria-pressed="true" style="--c:var(--grid)"><i></i>Playing</button>';
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='pp'){run=!run;b.setAttribute('aria-pressed',run);b.lastChild.textContent=run?'Playing':'Paused';return}const k=b.dataset.k;L[k]=!L[k];b.setAttribute('aria-pressed',L[k]);drawRC()});
+let run=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!run){const b=document.getElementById('pp');b.setAttribute('aria-pressed',false);b.lastChild.textContent='Paused'}
+
+// rotation curve mini chart
+function drawRC(){
+  const s=document.getElementById('rcv');let a='',b='';
+  for(let i=0;i<=40;i++){const r=1+i*0.6,x=i*5,vk=vel(r,false),vd=vel(r,true);a+=(i?'L':'M')+x+','+(92-vk*60);b+=(i?'L':'M')+x+','+(92-vd*60)}
+  s.innerHTML=`<path d="${a}" fill="none" stroke="#ffc861" stroke-width="${L.dm?1.2:2.6}" opacity="${L.dm?.5:1}"/><path d="${b}" fill="none" stroke="#9a7bff" stroke-width="${L.dm?2.6:1.2}" opacity="${L.dm?1:.5}"/>`;
+  document.getElementById('rcl').textContent=L.dm?'With dark matter: flat curve':'Visible matter only: speeds fall off';
+}
+const MC=6,MDM=26,RS=9;
+function vel(r,dm){let m=MC*r*r/(r*r+1.2);if(dm)m+=MDM*r*r/(r*r+RS*RS);return Math.sqrt(m/r)*0.55}
+drawRC();
+
+if(!window.THREE){document.getElementById('load').textContent='The 3D library could not load.';}
+else{
+document.getElementById('load').remove();
+const W=()=>stage.clientWidth,H=()=>stage.clientHeight;
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(W(),H());stage.prepend(ren.domElement);
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x04060d,0.0055);
+const cam=new THREE.PerspectiveCamera(50,W()/H(),0.1,500);cam.position.set(0,34,70);
+const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.target.set(0,-14,0);ctl.maxDistance=140;ctl.minDistance=15;ctl.maxPolarAngle=Math.PI*0.62;
+new ResizeObserver(()=>{ren.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix()}).observe(stage);
+
+// starfield
+{const g=new THREE.BufferGeometry(),p=[];let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;
+for(let i=0;i<1400;i++){const t=R()*6.283,u=R()*2-1,r=180+R()*60;p.push(r*Math.sqrt(1-u*u)*Math.cos(t),r*u,r*Math.sqrt(1-u*u)*Math.sin(t))}
+g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0x8fa3d6,size:0.7,fog:false})))}
+
+// world state
+const G={t:0,a:1,bh:{x:26,z:-16,ph:0,sep:5,merged:false,ring:-99,cycle:0},far:[[-40,-30],[42,22],[-34,34],[36,-40],[-46,8]]};
+function depth(x,z){ // grid height = potential well(s)
+  let h=0;
+  if(L.matter){h-=MC*3.2/Math.sqrt(x*x+z*z+3)}
+  if(L.dm){const r2=x*x+z*z;h-=MDM*0.25*Math.log(1+RS*RS/(r2+4))*0.55}
+  const b=G.bh;
+  if(b.merged){const dx=x-b.x,dz=z-b.z;h-=7/Math.sqrt(dx*dx+dz*dz+1.2)}
+  else{for(const s of[1,-1]){const px=b.x+s*b.sep*Math.cos(b.ph)*0.55,pz=b.z+s*b.sep*Math.sin(b.ph)*0.55,dx=x-px,dz=z-pz;h-=(s>0?4:3)/Math.sqrt(dx*dx+dz*dz+0.8)}}
+  if(L.matter)for(const[fx,fz]of G.far){const dx=x-fx*G.a,dz=z-fz*G.a;h-=1.6/Math.sqrt(dx*dx+dz*dz+2)}
+  if(L.gw){const dx=x-b.x,dz=z-b.z,r=Math.sqrt(dx*dx+dz*dz);
+    if(!b.merged){const amp=0.35+1.6/(b.sep+0.6);h+=amp*Math.sin(r*0.9-G.t*(3+8/b.sep))*Math.exp(-r/40)}
+    const tr=G.t-b.ring,front=tr*14;if(tr>0&&tr<6){h+=3.2*Math.exp(-((r-front)**2)/18)*Math.sin(r*1.1-G.t*9)*(1-tr/6)}}
+  return h;
+}
+
+// grid lines (comoving coords stretched by a)
+const N=56,SEG=110,SPAN=56;
+function mkGrid(color,op){const g=new THREE.BufferGeometry(),n=N*2*SEG*2;g.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(n*3),3));g.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(n*3),3));const m=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:op}));scene.add(m);return m}
+const grid=mkGrid(0xa9c4ff,0.85),neg=mkGrid(0xff5d7a,0.42);
+const cBase=new THREE.Color(0xa9c4ff),cDeep=new THREE.Color(0x6f8cff),cSlow=new THREE.Color(0xffa36b),cNeg=new THREE.Color(0xff5d7a),tmp=new THREE.Color();
+const hcache=new Float32Array((SEG+1)*(N));
+function updGrid(){
+  const P=grid.geometry.attributes.position.array,C=grid.geometry.attributes.color.array,Pn=neg.geometry.attributes.position.array,Cn=neg.geometry.attributes.color.array;
+  const ext=SPAN*Math.min(G.a,1.12),step=2*SPAN/(N-1);let k=0;
+  for(let dir=0;dir<2;dir++)for(let i=0;i<N;i++){
+    const c=(-SPAN+i*step)*G.a;let px,pz,ph,pr;
+    for(let j=0;j<=SEG;j++){
+      const u=-ext+2*ext*j/SEG,x=dir?c:u,z=dir?u:c,h=depth(x,z);
+      const rate=Math.sqrt(Math.max(0.05,1+h/50));
+      if(L.clock)tmp.copy(cSlow).lerp(cBase,Math.min(1,Math.max(0,(rate-0.55)/0.45)));else tmp.copy(cBase).lerp(cDeep,Math.min(1,-h/14));
+      const fade=Math.max(0,1-Math.abs(c)/(SPAN*1.15));
+      if(j>0){
+        P.set([px,ph,pz,x,h,z],k*3);C.set([pr.r*fade,pr.g*fade,pr.b*fade,tmp.r*fade,tmp.g*fade,tmp.b*fade],k*3);
+        Pn.set([px,-36-ph*0.6,pz,x,-36-h*0.6,z],k*3);Cn.set([cNeg.r*fade,cNeg.g*fade,cNeg.b*fade,cNeg.r*fade,cNeg.g*fade,cNeg.b*fade],k*3);k+=2;
+      }
+      px=x;pz=z;ph=h;pr=tmp.clone();
+    }
+  }
+  grid.geometry.attributes.position.needsUpdate=grid.geometry.attributes.color.needsUpdate=true;
+  neg.geometry.attributes.position.needsUpdate=neg.geometry.attributes.color.needsUpdate=true;
+  neg.visible=L.de;
+}
+
+// bodies
+const glow=(col,s)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(0.25,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,fog:false,blending:THREE.AdditiveBlending}));sp.scale.set(s,s,1);scene.add(sp);return sp};
+const core=glow('#ffc861',9);
+const stars=[];{let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;for(let i=0;i<130;i++){const r=2.5+Math.sqrt(rnd())*21,s=glow(i%5?'#ffe2a0':'#ffb46b',0.9+rnd()*0.8);s.userData={r,ph:rnd()*6.283+r*0.35*(i%2?1:-1)*0};stars.push(s)}}
+const fars=G.far.map(()=>glow('#ffd88a',3.2));
+const halo=glow('rgba(154,123,255,0.55)',58);halo.material.opacity=0.5;
+const bhA=glow('#3fe0c5',4),bhB=glow('#3fe0c5',3.4);
+const bhCore=[new THREE.Mesh(new THREE.SphereGeometry(0.7,20,14),new THREE.MeshBasicMaterial({color:0x000000})),new THREE.Mesh(new THREE.SphereGeometry(0.6,20,14),new THREE.MeshBasicMaterial({color:0x000000}))];bhCore.forEach(m=>scene.add(m));
+
+// photons
+const PH=[],TR=36;
+function spawn(p){p.x=-58;p.z=(Math.random()*2-1)*34;p.vx=11;p.vz=0;p.n=0}
+const lineMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.85});
+for(let i=0;i<16;i++){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(TR*3),3));const l=new THREE.Line(g,lineMat);scene.add(l);const p={l,hist:[],head:glow('#ffffff',1.4)};spawn(p);p.x-=i*3.5;PH.push(p)}
+function accel(x,z){let ax=0,az=0;const add=(mx,mz,m,e)=>{const dx=mx-x,dz=mz-z,r2=dx*dx+dz*dz+e,r=Math.sqrt(r2);ax+=m*dx/(r2*r);az+=m*dz/(r2*r)};
+  if(L.matter)add(0,0,MC*6,3);if(L.dm){const r2=x*x+z*z,m=MDM*4*r2/(r2+RS*RS);add(0,0,m,4)}
+  const b=G.bh;add(b.x,b.z,b.merged?14:13,1);return[ax,az]}
+
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(run){G.t+=dt;
+    // dark energy: slow accelerating stretch, looped
+    const cyc=(G.t%40)/40;G.a=L.de?1+0.35*(cyc*cyc):G.a+(1-G.a)*0.05;
+    // black-hole inspiral → merger → ringdown, looped every 16 s
+    const b=G.bh,ct=G.t%16;
+    if(ct<10){b.merged=false;b.sep=5.5*Math.pow(1-ct/10.4,0.25);b.ph+=dt*(1.2+3.5/b.sep**1.5)}
+    else if(!b.merged||b.cycle!==Math.floor(G.t/16)){b.merged=true;b.ring=G.t;b.cycle=Math.floor(G.t/16)}
+  }
+  updGrid();
+  core.visible=L.matter;stars.forEach(s=>{s.visible=L.matter;const u=s.userData;if(run)u.ph+=dt*vel(u.r,L.dm)/u.r*3;const x=u.r*Math.cos(u.ph),z=u.r*Math.sin(u.ph);s.position.set(x,depth(x,z)+0.4,z)});
+  core.position.set(0,depth(0,0)+1,0);
+  G.far.forEach(([fx,fz],i)=>{const x=fx*G.a,z=fz*G.a;fars[i].visible=L.matter;fars[i].position.set(x,depth(x,z)+0.8,z)});
+  halo.visible=L.dm;halo.position.set(0,depth(0,0)*0.45,0);
+  const b=G.bh;
+  if(b.merged){bhA.position.set(b.x,depth(b.x,b.z)+0.8,b.z);bhCore[0].position.copy(bhA.position);bhA.scale.set(5,5,1);bhB.visible=bhCore[1].visible=false}
+  else{bhB.visible=bhCore[1].visible=true;bhA.scale.set(4,4,1);[bhA,bhB].forEach((s,i)=>{const sg=i?-1:1,x=b.x+sg*b.sep*Math.cos(b.ph)*0.55,z=b.z+sg*b.sep*Math.sin(b.ph)*0.55;s.position.set(x,depth(x,z)+0.8,z);bhCore[i].position.copy(s.position)})}
+  PH.forEach(p=>{p.l.visible=p.head.visible=L.light;if(!L.light)return;
+    if(run){for(let k=0;k<3;k++){const[ax,az]=accel(p.x,p.z),h=dt/3;p.vx+=ax*h*2;p.vz+=az*h*2;const v=Math.hypot(p.vx,p.vz);p.vx*=11/v;p.vz*=11/v;p.x+=p.vx*h;p.z+=p.vz*h}
+      p.hist.push([p.x,p.z]);if(p.hist.length>TR)p.hist.shift();
+      const dbh=Math.hypot(p.x-b.x,p.z-b.z);if(Math.abs(p.x)>62||Math.abs(p.z)>62||dbh<1.2||Math.hypot(p.x,p.z)<1.2){spawn(p);p.hist=[]}}
+    const A=p.l.geometry.attributes.position.array;for(let i=0;i<TR;i++){const q=p.hist[Math.max(0,p.hist.length-TR+i)]||[p.x,p.z];A[i*3]=q[0];A[i*3+1]=depth(q[0],q[1])+0.3;A[i*3+2]=q[1]}
+    p.l.geometry.attributes.position.needsUpdate=true;p.head.position.set(p.x,depth(p.x,p.z)+0.3,p.z)});
+  document.getElementById('rT').textContent=G.t.toFixed(1);
+  document.getElementById('rA').textContent=G.a.toFixed(2);
+  document.getElementById('rC').textContent=Math.sqrt(Math.max(0.05,1+depth(0,0)/50)).toFixed(3);
+  ctl.update();ren.render(scene,cam);requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+}
+</script>

@@ -1,0 +1,11 @@
+name,other_name,kind,mass,distance_ly,gal_l,gal_b,distance_source,mass_source
+Gaia BH1,,Dormant (Gaia),9.62,1576,22.626,18.046,Gaia DR3 parallax,arXiv:2209.06833
+Gaia BH3,,Dormant (Gaia),33,1983,51.672,-3.488,Gaia DR3 parallax,arXiv:2510.18757
+Gaia BH2,,Dormant (Gaia),8.9,4853,310.403,2.777,Gaia DR3 parallax,arXiv:2302.07880
+MWC 656,,X-ray binary,5.4,6471,100.175,-12.398,HEASARC HMXB (Gaia EDR3),HEASARC catalog
+Cyg X-1,,X-ray binary,21.2,6999,71.335,3.067,HEASARC HMXB (Gaia EDR3),HEASARC catalog
+HD 96670,,X-ray binary,6.2,10212,290.197,0.397,HEASARC HMXB (Gaia EDR3),HEASARC catalog
+V1033 Sco,GRO J1654-40,X-ray binary,6.59,10669,344.982,2.456,Gaia EDR3 distance (Bailer-Jones),HEASARC catalog
+V4641 Sgr,,X-ray binary,7.1,15456,6.774,-4.789,Gaia EDR3 distance (Bailer-Jones),HEASARC catalog
+IL Lup,4U 1543-47,X-ray binary,9.4,16961,330.918,5.426,Gaia EDR3 distance (Bailer-Jones),HEASARC catalog
+SS 433,,X-ray binary,4.2,23777,39.694,-2.245,HEASARC HMXB (Gaia EDR3),HEASARC catalog

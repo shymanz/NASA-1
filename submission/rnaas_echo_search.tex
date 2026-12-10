@@ -1,0 +1,68 @@
+% Research Notes of the AAS submission. Compile on Overleaf with the AASTeX 6.3.1 class.
+\documentclass[RNAAS]{aastex631}
+
+\begin{document}
+
+\title{A Simple Open Search for Post-Merger Gravitational-Wave Echoes in Seven Loud Binary Black Hole Events}
+
+\author[0000-0000-0000-0000]{ShyAnn Desilets}
+\affiliation{Independent researcher}
+
+\keywords{Gravitational waves (678) --- Black holes (162) --- Gravitational wave astronomy (675)}
+
+\section{Introduction}
+
+If the horizon of a black hole were replaced by a partially reflecting surface, as in some quantum-gravity and black-to-white-hole models, the ringdown after a binary merger would be followed by fainter repeats, or ``echoes'' \citep{Cardoso2016,Abedi2017}. For a remnant of detector-frame mass $M$ and dimensionless spin $a$, the leading-order echo spacing is
+\begin{equation}
+\Delta t \approx \frac{4GM}{c^3}\left(1+\frac{1}{\sqrt{1-a^2}}\right)\ln\frac{M}{M_\mathrm{Pl}},
+\end{equation}
+about 0.3\,s for remnants near $70\,M_\odot$ \citep{Abedi2017}. Tentative evidence for echoes in the first observing run was reported by \citet{Abedi2017} and was not confirmed by independent analyses \citep{Westerweck2018,LVK2021}. This note applies a deliberately simple, fully open search to seven of the loudest binary black hole events now public, including events from the fourth observing run (O4).
+
+\section{Data and Method}
+
+We used 4096\,Hz LIGO Hanford (H1) and Livingston (L1) strain from the Gravitational Wave Open Science Center \citep{GWOSC2023}, reading about 240\,s on each side of each merger. Event parameters (component and final source masses, redshift and network signal-to-noise ratio) came from the GWOSC event catalog. The detector-frame final mass is $M=M_f(1+z)$. Because the catalog does not always list a remnant spin, we estimated it from the component masses with the non-spinning fit of \citet{Buonanno2008}.
+
+For each detector, we whitened the data with its own noise spectrum, band-passed it to 30--400\,Hz, and used the whitened merger itself (40\,ms before to 20\,ms after the peak) as a template. We cross-correlated this template with the data in noise units. The echo score is the sum, over the first five predicted echo times, of the largest correlation within $\pm2$\,ms of each time, added across both detectors. To allow for uncertainty in mass and spin, the spacing was scanned over 61 values from 85\% to 115\% of the prediction, and the best spacing was kept.
+
+To estimate significance, we repeated the identical search, including the scan over spacings, with the reference time moved in 0.25\,s steps to roughly 1000--1800 off-source times in the same data, excluding $\pm3$\,s around the merger. The $p$-value is the fraction of off-source trials that scored at least as high as the on-source search. As a sensitivity check, synthetic echo trains with first-echo amplitudes of 10\% and 3\% of the merger were added to GW250114\_082203. The 10\% injection was recovered with $p=0.001$; the 3\% injection was not.
+
+\section{Results}
+
+Table~\ref{tab:results} lists the results. No event shows an excess. The individual $p$-values range from 0.12 to 0.89, and Fisher's method gives a combined $p=0.70$ for all seven events. The spacings that scored best are scattered across the scanned range rather than clustered at the prediction, as expected for noise.
+
+\begin{deluxetable*}{lcccccc}
+\tablecaption{Echo search results.\label{tab:results}}
+\tablehead{
+\colhead{Event} & \colhead{Network SNR} & \colhead{$M$ ($M_\odot$)} & \colhead{$a$} & \colhead{Predicted $\Delta t$ (s)} & \colhead{Best $\Delta t$ (s)} & \colhead{$p$}
+}
+\startdata
+GW250114\_082203 & 78.6 & 68.6 & 0.69 & 0.294 & 0.337 & 0.891 \\
+GW240920\_124024 & 37.4 & 79.4 & 0.68 & 0.340 & 0.368 & 0.371 \\
+GW231226\_101520 & 34.7 & 88.1 & 0.68 & 0.378 & 0.361 & 0.492 \\
+GW241127\_061008 & 31.3 & 100.4 & 0.53 & 0.398 & 0.380 & 0.691 \\
+GW240621\_195059 & 28.2 & 77.4 & 0.68 & 0.331 & 0.318 & 0.560 \\
+GW200129\_065458 & 26.8 & 71.0 & 0.68 & 0.304 & 0.272 & 0.119 \\
+GW150914 & 26.0 & 67.7 & 0.68 & 0.290 & 0.248 & 0.596 \\
+\enddata
+\tablecomments{$M$ is the detector-frame final mass and $a$ the estimated remnant spin. Each $p$-value comes from 1061--1809 off-source trials.}
+\end{deluxetable*}
+
+\section{Discussion}
+
+Within the limits of this method, prompt echo trains whose first echo carries $\gtrsim10\%$ of the merger amplitude, with spacing within $\pm15\%$ of the \citet{Abedi2017} prediction, are disfavored for these seven remnants. Weaker echoes, echoes with other spacings or shapes, and slow transitions such as the black-to-white-hole bounce of \citet{Haggard2015}, whose timescale far exceeds the age of the universe for stellar-mass black holes, are not constrained. This search is far simpler than template-based analyses: it uses a fixed template without phase inversion or frequency-dependent reflectivity, and it does not model glitches. Its value is transparency and easy extension to new public events. The code and result tables are openly available.\footnote{\url{https://github.com/shymanz/NASA-1}, file \texttt{NASA/gw\_echoes.py}.}
+
+\begin{acknowledgments}
+This research has made use of data or software obtained from the Gravitational Wave Open Science Center (gwosc.org), a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA.
+\end{acknowledgments}
+
+\begin{thebibliography}{}
+\bibitem[Abbott et al.(2021)]{LVK2021} Abbott, R., et al. (LIGO Scientific Collaboration and Virgo Collaboration) 2021, PhRvD, 103, 122002
+\bibitem[Abbott et al.(2023)]{GWOSC2023} Abbott, R., et al. (LIGO Scientific Collaboration, Virgo Collaboration and KAGRA Collaboration) 2023, ApJS, 267, 29
+\bibitem[Abedi et al.(2017)]{Abedi2017} Abedi, J., Dykaar, H., \& Afshordi, N. 2017, PhRvD, 96, 082004
+\bibitem[Buonanno et al.(2008)]{Buonanno2008} Buonanno, A., Kidder, L. E., \& Lehner, L. 2008, PhRvD, 77, 026004
+\bibitem[Cardoso et al.(2016)]{Cardoso2016} Cardoso, V., Franzin, E., \& Pani, P. 2016, PhRvL, 116, 171101
+\bibitem[Haggard \& Rovelli(2015)]{Haggard2015} Haggard, H. M., \& Rovelli, C. 2015, PhRvD, 92, 104020
+\bibitem[Westerweck et al.(2018)]{Westerweck2018} Westerweck, J., Nielsen, A. B., Fischer-Birnholtz, O., et al. 2018, PhRvD, 97, 124037
+\end{thebibliography}
+
+\end{document}
