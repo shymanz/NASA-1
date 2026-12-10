@@ -1,0 +1,217 @@
+# The Inverse Theory: Black Holes, White Holes, Echoes and Gravity as a Photograph and Its Negative
+
+**Author:** ShyAnn Desilets
+**Date:** December 2026
+**Companion files:** [theory_math.md](theory_math.md) (full derivations); the project dashboard (Collisions, Echo map and echo-search sections)
+
+---
+
+## Abstract
+
+We present the *Inverse Theory*, a conceptual model of gravity built on three images: a photograph, its negative, and the echo an event leaves behind. Black holes are the photograph, white holes are the negative, echoes are the trace evidence that an event occurred, and a four-dimensional grid carries gravity. We translate each idea into standard general relativity and cosmology and classify every claim as established physics, a new proposal, or a proposal already tested against data. Three elements are fully established: gravity as the geometry of spacetime, the perspective dependence of "push" versus "pull", and the exact time-reversal relation between black-hole and white-hole regions. Two proposals fail in their simplest form: a negative-mass sector that drives cosmic acceleration requires spatial curvature $\Omega_k \approx 2.07$, while Planck and BAO measure $\Omega_k = 0.0007 \pm 0.0019$; and our own search of seven binary black-hole mergers excludes strong, prompt gravitational-wave echoes (amplitude $A \gtrsim 0.1$). Weaker variants survive. We close with three quantitative predictions that would turn the idea into a falsifiable theory, testable with DESI, the Nancy Grace Roman Space Telescope and future gravitational-wave detectors.
+
+---
+
+## 1. Introduction
+
+Visible light shows us stars and galaxies, but much of the universe's content and history is hidden from it: dark matter, dark energy, and the gravitational effects of events long past. This paper develops an analogy for that hidden side.
+
+A photograph taken with a phone is the *primary* image. Its negative inverts every color and reveals blemishes that were invisible in the original. The Inverse Theory proposes that the universe has a comparable negative: a view in which forces and structures invisible to us become apparent, and in which the push we observe appears as a pull. It also proposes that every event leaves an *echo*, a faded stamp that persists after the event itself has passed.
+
+The aim is twofold: to state the idea clearly, and to test it honestly. Each claim is written in the language physicists already use, so that it can be checked against existing theory and data.
+
+**Labels used throughout:**
+
+- **Established:** standard, tested physics.
+- **Proposal:** what this theory adds; not established.
+- **Test:** a measurement that could prove a proposal wrong.
+
+---
+
+## 2. Conceptual Framework
+
+### 2.1 The photograph and the negative
+
+We see galaxies in visible light; that is the photograph. Inverting it would show gases and forces the eye cannot see. In the Inverse Theory, **black holes are the photograph** and **white holes are its negative**: where a black hole draws everything in, a white hole expels everything.
+
+### 2.2 Echoes
+
+Newton's third law states that every action has an equal and opposite reaction. When a star collapses on itself, the theory asks what the opposite reaction looks like in the inverted view. The answer proposed here is an **echo**: a trace of the event, carried in a form we cannot see directly, that serves as proof the event occurred.
+
+### 2.3 The four-dimensional plane
+
+Imagine a large grid of $x$, $y$ and $z$ axes that objects move through freely, much like the grid in *Tron*, with time as the fourth axis. This grid holds the three-dimensional objects we see and allows forces to act in every direction. It is the basis for understanding Einstein's gravity.
+
+### 2.4 Perspective: the floor and the ceiling
+
+Suppose you stand on the floor holding a ball while another person stands on the ceiling above you. You drop the ball. To you, gravity pulled it down toward you. To the person on the ceiling, it was pushed away from them. Reverse the positions and the description reverses too. Gravity only pulls, and the apparent direction depends on position and perspective.
+
+### 2.5 Positive and negative matter
+
+Newton's first law adds a condition: motion continues *unless acted upon by an external force*. In this theory, that force comes from positive matter and energy, the solid objects of the universe. Their mass bends the grid and deflects light in proportion to their mass. **Negative energy** is the counterpart we cannot see directly: it acts as an echo, present and effective but invisible.
+
+Dark energy pushes everything apart in our view; in the negative image, it would pull. Because mass curves spacetime according to its density, a positive and a negative image of the universe's mass together produce both the push and the pull, and the echoes remain as trace evidence of change.
+
+---
+
+## 3. Mathematical Formulation
+
+Full derivations appear in [theory_math.md](theory_math.md). This section states the key results.
+
+### 3.1 The grid is spacetime (Established)
+
+The four-dimensional grid is spacetime, with coordinates $x^\mu = (ct, x, y, z)$ and distances set by the metric:
+
+$$ds^2 = g_{\mu\nu}\,dx^\mu dx^\nu .$$
+
+Mass and energy bend the grid according to Einstein's field equations:
+
+$$G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4}\,T_{\mu\nu},$$
+
+where $G_{\mu\nu}$ describes curvature, $T_{\mu\nu}$ the matter and energy present, and $\Lambda$ dark energy. A free object follows the straightest available path, the geodesic:
+
+$$\frac{d^2x^\mu}{d\tau^2} + \Gamma^\mu_{\alpha\beta}\frac{dx^\alpha}{d\tau}\frac{dx^\beta}{d\tau} = 0 .$$
+
+What we call the pull of gravity is the $\Gamma$ term, the shape of the grid. Nothing is pushed; objects simply follow the curvature. This supports the theory's statement that gravity only pulls.
+
+### 3.2 Perspective (Established)
+
+In the weak-field limit, the acceleration toward a mass $M$ is $\vec a = -GM\hat r/r^2$. An observer hanging upside down uses axes flipped by the rotation $R = \mathrm{diag}(1,-1,1)$ and measures $\vec a\,' = R\,\vec a$. The floor observer records $(0,-g,0)$, a pull toward them; the ceiling observer records $(0,+g,0)$, which looks like a push away. Both are correct.
+
+What every observer must agree on is that the ball and the Earth approach each other, $d^2s/dt^2 < 0$. In general relativity this agreement is the geodesic-deviation equation:
+
+$$\frac{D^2\xi^\mu}{d\tau^2} = -R^\mu{}_{\nu\rho\sigma}\,u^\nu \xi^\rho u^\sigma ,$$
+
+where the Riemann tensor $R^\mu{}_{\nu\rho\sigma}$ is the same for all observers. **Push versus pull is perspective; convergence is physics.** This is Einstein's principle of general covariance.
+
+Shape and spin also steer the pull. A non-spherical body's field includes multipole terms $J_n$ (Earth's $J_2 = 1.08 \times 10^{-3}$), and a spinning body drags the grid around it (frame dragging), an effect measured by Gravity Probe B.
+
+### 3.3 The white hole as the negative of the black hole (Established mathematics)
+
+The complete Schwarzschild solution in Kruskal coordinates $(T, X)$ satisfies
+
+$$\left(\frac{r}{r_s} - 1\right)e^{r/r_s} = X^2 - T^2, \qquad r_s = \frac{2GM}{c^2},$$
+
+and contains four regions: our universe (I), the black hole (II), a second universe (III), and the white hole (IV). The "negative photograph" is time reversal,
+
+$$N: (T, X) \mapsto (-T, X),$$
+
+which maps region II onto region IV exactly. **In this precise sense, a white hole is the negative of a black hole.** This is the theory's strongest point of contact with established physics.
+
+*Caveat:* white holes are unstable; any infalling matter causes them to collapse (Eardley 1974), and none has been observed.
+
+### 3.4 Two sheets: positive and negative matter (Proposal)
+
+To let the negative act on what we observe, we give the universe two coupled sheets: our photograph, with metric $g^{+}$ and matter $T^{+}$, and the negative, with $g^{-}$ and $T^{-}$:
+
+$$G_{\mu\nu}[g^{+}] = \kappa\left(T^{+}_{\mu\nu} - \tilde T^{-}_{\mu\nu}\right), \qquad G_{\mu\nu}[g^{-}] = \kappa\left(T^{-}_{\mu\nu} - \tilde T^{+}_{\mu\nu}\right),$$
+
+with $\kappa = 8\pi G/c^4$. In the everyday limit, like attracts like and opposites repel. This is a simplified form of the contested bimetric "Janus" models (Petit & d'Agostini 2014).
+
+### 3.5 Action and reaction with negative mass (Established mathematics)
+
+Place a mass $+m$ beside $-m$ at separation $d$ (Bondi 1957). The negative mass chases the positive one, and both accelerate in the same direction at
+
+$$a = \frac{Gm}{d^2}.$$
+
+Momentum and kinetic energy remain conserved, because both sum to zero:
+
+$$p = mv + (-m)v = 0, \qquad E_\text{kin} = \tfrac12 mv^2 + \tfrac12(-m)v^2 = 0 .$$
+
+Newton's third law survives in an unusual form: the pair accelerates indefinitely without fuel. This is the clearest example of action and reaction in a negative-image universe.
+
+### 3.6 Dark energy from the negative sheet (Proposal, tested)
+
+Cosmic expansion obeys the Friedmann equations:
+
+$$H^2 = \frac{8\pi G}{3}\rho - \frac{kc^2}{a^2} + \frac{\Lambda c^2}{3}, \qquad \frac{\ddot a}{a} = -\frac{4\pi G}{3}\left(\rho + \frac{3p}{c^2}\right) + \frac{\Lambda c^2}{3}.$$
+
+If dark energy is really the negative sheet acting on ours, then $\Lambda = 0$ and $\rho \to \rho^{+} - \rho^{-}$, giving
+
+$$\frac{\ddot a}{a} = -\frac{4\pi G}{3}\left(\rho^{+} - \rho^{-}\right).$$
+
+The universe accelerates when $\rho^{-} > \rho^{+}$. Matching today's deceleration parameter, $q_0 = \Omega_m/2 - \Omega_\Lambda \approx 0.155 - 0.69 = -0.535$, requires $\Omega_\text{eff} = 2q_0 = -1.07$, and the first Friedmann equation then forces strong curvature:
+
+$$\Omega_k = 1 - \Omega_\text{eff} = 2.07 .$$
+
+### 3.7 Lensing: the filter that reveals the negative (Established tool; Proposal under test)
+
+A positive mass bends light toward itself by $\alpha = 4GM/(c^2 b)$. A negative mass bends it outward:
+
+$$\alpha_{-} = -\frac{4G|M|}{c^2 b}.$$
+
+Light diverges instead of focusing, so a background star first dims and then brightens, a pattern no positive mass can produce. Lensing surveys measure the convergence $\kappa = \Sigma/\Sigma_\text{cr}$; positive mass gives $\kappa > 0$, and a negative-mass region would give $\kappa < 0$ beyond what ordinary cosmic voids produce. **This is the negative photograph made measurable.**
+
+### 3.8 Echoes
+
+**Gravitational-wave memory (Established prediction).** A burst of gravitational waves permanently displaces the spacetime it passes through (Christodoulou 1991; Thorne 1992):
+
+$$\Delta h^{TT}_{jk} = \frac{4G}{c^4 r}\int \frac{dE}{d\Omega'}\left[\frac{n'_j n'_k}{1 - \vec n\,'\cdot\vec N}\right]^{TT} d\Omega' .$$
+
+The energy that creates this stamp is the mass lost in the merger, $E = (m_1 + m_2 - m_f)c^2$. Memory is the most direct counterpart of the theory's "faded stamp". It has been predicted but not yet measured.
+
+**Echoes from a bounce (Proposal, tested).** If a black hole partly reflects like a white hole, the post-merger ringdown $h_\text{RD}$ repeats with decreasing strength:
+
+$$h(t) = h_\text{RD}(t) + A\sum_{n\ge1}(-\gamma)^{n-1}\,h_\text{RD}(t - n\Delta t),$$
+
+with first-echo amplitude $A$, reflectivity $\gamma < 1$, and spacing (Abedi, Dykaar & Afshordi 2017)
+
+$$\Delta t \approx \frac{4GM}{c^3}\left(1 + \frac{1}{\sqrt{1-a^2}}\right)\ln\frac{M}{M_\text{Planck}},$$
+
+where $M$ is the remnant mass and $a$ its dimensionless spin. For GW150914 ($M = 67.8\,M_\odot$, $a = 0.68$) this gives 0.289 s, within 2% of the published 0.296 s.
+
+---
+
+## 4. Observational Tests and Results
+
+| Proposal | Data | Result |
+|---|---|---|
+| Negative sheet drives cosmic acceleration (simplest form) | Planck + BAO: $\Omega_k = 0.0007 \pm 0.0019$ | **Ruled out.** The prediction $\Omega_k = 2.07$ lies about 1,000 standard deviations from the measurement. |
+| Negative mass visible through lensing | 631 BATSE gamma-ray bursts (Anchordoqui et al. 1999); ~50,000 SDSS quasars (Takahashi & Asada 2013) | **No detection.** Roman's survey of about a billion galaxies, beginning in 2027, is the next test. |
+| Black holes echo | This project's search of seven loud LIGO–Virgo mergers | **No detection.** Individual p-values 0.12–0.89, combined 0.70. Injected echoes at $A = 0.10$ were recovered ($p = 0.001$), so strong, prompt echoes ($A \gtrsim 0.1$) are excluded for these remnants. |
+| Distance scale from the Big Bang's sound echo | DESI DR2 BAO | Consistent with standard cosmology to within 2%. |
+
+What remains allowed:
+
+- A negative sector that behaves like dark energy itself (pressure $p^{-} \approx -\rho^{-}c^2$, density constant as space expands), which keeps the universe flat.
+- Echoes weaker than $A \approx 0.1$, or with different spacing or shape.
+- Slow bounces: in the Haggard–Rovelli black-to-white-hole transition, the bounce time scales as $M^2$ in Planck units, far longer than the age of the universe for stellar black holes (Haggard & Rovelli 2015).
+
+---
+
+## 5. Discussion
+
+The Inverse Theory's central images map onto real physics more closely than one might expect. The four-dimensional grid is spacetime. The floor-and-ceiling thought experiment is a correct statement of general covariance: observers disagree on direction but agree on convergence. The negative photograph has an exact mathematical form, since time reversal in Kruskal coordinates turns the black-hole region into the white-hole region. And the "faded stamp" has a direct analogue in gravitational-wave memory.
+
+The theory's new claims fare less well in their simplest forms. A negative-mass sector strong enough to explain cosmic acceleration would curve the universe far beyond what is observed, and strong, prompt echoes are absent from the loudest mergers. These results do not refute the idea outright; they constrain it. A negative sector must mimic a cosmological constant, and any echoes must be faint or slow.
+
+Two broader caveats apply. First, white holes are unstable and have never been observed, so the negative photograph is at present a mathematical object rather than an astronomical one. Second, negative mass has never been detected, and its runaway behavior raises open questions about the stability of any theory that includes it.
+
+---
+
+## 6. Conclusion and Predictions
+
+The Inverse Theory offers an intuitive picture of gravity as a photograph and its negative, connected by echoes on a four-dimensional grid. Its established elements agree with Einstein's theory; its new elements are testable, and the simplest versions are already excluded. To become a complete, falsifiable theory, it must make three quantitative predictions:
+
+1. **The negative sector's equation of state, $w^{-}(z)$**, chosen to keep the universe flat while producing the observed acceleration. Its predicted dark-energy history can be compared directly with DESI and Roman.
+2. **A negative-lensing rate**: the number of $\kappa < 0$ regions per square degree, beyond ordinary voids, that Roman should detect.
+3. **An echo amplitude $A$ and bounce time** as functions of black-hole mass. Values below $A \approx 0.1$, or bounces slower than current searches cover, remain allowed and can be tested with stacked LIGO–Virgo–KAGRA events and next-generation detectors.
+
+Each prediction yields a number that data can confirm or rule out. That is what turns an idea into a theory.
+
+---
+
+## References
+
+- Abedi, J., Dykaar, H. & Afshordi, N. 2017, *Phys. Rev. D* 96, 082004.
+- Anchordoqui, L. A., Romero, G. E., Torres, D. F. & Andruchow, I. 1999, "In search for natural wormholes", arXiv:astro-ph/9904399.
+- Bondi, H. 1957, *Rev. Mod. Phys.* 29, 423.
+- Christodoulou, D. 1991, *Phys. Rev. Lett.* 67, 1486.
+- DESI Collaboration 2025, arXiv:2503.14738.
+- Eardley, D. M. 1974, *Phys. Rev. Lett.* 33, 442.
+- Favata, M. 2010, arXiv:1003.3486.
+- Haggard, H. M. & Rovelli, C. 2015, *Phys. Rev. D* 92, 104020.
+- Petit, J.-P. & d'Agostini, G. 2014, *Astrophys. Space Sci.* 354, 611.
+- Planck Collaboration 2020, *A&A* 641, A6.
+- Takahashi, R. & Asada, H. 2013, *ApJ* 768, L16.
+- Thorne, K. S. 1992, *Phys. Rev. D* 45, 520.
